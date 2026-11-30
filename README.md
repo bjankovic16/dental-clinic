@@ -7,13 +7,21 @@ Static HTML, CSS and JavaScript only: no build step and no dependencies. It runs
 ## What's inside
 
 **Website (`index.html`)**
-- **3D hero (three.js).** A dental arch model is "scanned in" on load, like an intraoral 3D scan: a point cloud becomes solid enamel as a scanner beam sweeps across. After that it drifts gently and follows the pointer.
+- **3D hero (three.js).** The hero tells a short story in about 6 seconds:
+  - A dental arch model is "scanned in" like an intraoral 3D scan: a point cloud becomes solid enamel as a scanner beam sweeps across.
+  - The missing molar gets an implant: the socket glows, a titanium screw spins in, then the abutment and crown drop into place.
+  - Step chips (3D scan, Implant, Crown) follow along, and a Replay button runs it again.
+  - Afterwards the model drifts, follows the pointer and turns as you scroll.
   - Rendering pauses when the hero is off screen.
   - It respects reduced-motion settings.
   - Without WebGL it falls back to a drawn SVG arch.
 - Next to the model, the next free check-up times. Tap a time and it's preselected in the booking form.
-- Treatments and prices, grouped by category, each with a one-tap "Book" button. Prices are in RSD with a "≈ €" hint for patients from abroad.
-- **Inside the studio.** A photo gallery of the treatment room and lounge.
+- Treatments and prices, grouped by category with a photo per category, each with a one-tap "Book" button. Prices are in RSD with a "≈ €" hint for patients from abroad.
+- **Inside the studio.** A swipeable gallery that runs to the screen edge (drag, arrows or keyboard): treatment room, lounge, kids' room, sterilisation.
+- **Scroll motion** (`assets/js/motion.js`):
+  - Sections rise in as you scroll, and photos wipe up and settle from a slight zoom.
+  - The large photos have a gentle parallax.
+  - All of it is skipped for visitors who prefer reduced motion.
 - **Technology.** 3D intraoral scanner, microscope root canals, shade matching and clear aligners.
 - **Coming from abroad?** A 4-step plan for international and diaspora patients (photos → fixed quote in euros → airport pickup → treatment), with WhatsApp and Viber buttons. Leading Belgrade clinics advertise the same services.
 - **Booking calendar**
@@ -99,6 +107,7 @@ assets/js/booking.js  patient booking widget
 assets/js/main.js     homepage sections and hero arch
 assets/js/schedule.js staff calendar
 assets/js/hero3d.min.js  bundled 3D hero (built from src/hero3d.js)
+assets/js/motion.js   scroll reveals, parallax, studio gallery
 assets/img/photos/    clinic photos, 800 px + 1600 px WebP
 src/hero3d.js         3D hero source (three.js)
 package.json          build script for the 3D hero only

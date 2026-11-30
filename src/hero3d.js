@@ -1,9 +1,11 @@
 /* Hero 3D: a dental arch model that is "scanned in" like an intraoral scan,
-   then drifts gently and follows the pointer.
+   then a missing molar gets an implant (screw → abutment → crown).
+   Afterwards it drifts, follows the pointer and turns with scroll.
    Source file — bundled to assets/js/hero3d.min.js with `npm run build` (see README). */
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, Points, Plane, Vector3, Vector2, Color,
   IcosahedronGeometry, ExtrudeGeometry, Shape, PlaneGeometry, BufferGeometry, Float32BufferAttribute,
+  LatheGeometry, CylinderGeometry, RingGeometry,
   MeshPhysicalMaterial, MeshBasicMaterial, PointsMaterial, CanvasTexture, DirectionalLight, HemisphereLight,
   PMREMGenerator, NeutralToneMapping, SRGBColorSpace, AdditiveBlending, DoubleSide, MathUtils,
 } from 'three';
@@ -239,7 +241,8 @@ function start(host) {
   const mm = (total - gap * TEETH.length) / sumW; // world units per mm
   const teeth = [];
   let acc = gap / 2;
-  TEETH.forEach(([w, d, h, kind]) => {
+  let slot = null; // the tooth that gets an implant
+  TEETH.forEach(([w, d, h, kind], idx) => {
     const ww = w * mm;
     const p = phiAt(acc + ww / 2);
     acc += ww + gap;
@@ -251,15 +254,41 @@ function start(host) {
       m.position.set(pt.x, h * mm * 0.3 - 0.06, pt.z);
       m.rotation.y = Math.atan2(-tan.z, tan.x);
       model.add(m);
-      teeth.push(m);
+      if (idx === 5 && side === 1) slot = { mesh: m, h: h * mm, w: ww, y: m.position.y };
+      else teeth.push(m);
     });
   });
+  slot.mesh.material = enamel.clone(); // its own material so only this crown glows
+  slot.mesh.material.clippingPlanes = [solidClip]; // clone() copies planes; share the live one
+  slot.mesh.material.emissive = new Color(NITRILE);
+  slot.mesh.material.emissiveIntensity = 0;
+
+  /* implant parts */
+  const titanium = new MeshPhysicalMaterial({ color: 0xc4c8d2, metalness: 1, roughness: 0.3, clearcoat: 0.5 });
+  const R = slot.w * 0.19;
+  const LEN = 0.62;
+  const screwPts = [new Vector2(0, -LEN), new Vector2(R * 0.5, -LEN + 0.03)];
+  const pitch = LEN / 8;
+  for (let y = -LEN + pitch * 0.8; y < -pitch * 0.5; y += pitch) {
+    screwPts.push(new Vector2(R * 0.74, y), new Vector2(R, y + pitch * 0.5));
+  }
+  screwPts.push(new Vector2(R * 0.92, -0.02), new Vector2(R * 1.06, 0), new Vector2(R * 0.62, 0.03), new Vector2(0, 0.03));
+  const screw = new Mesh(new LatheGeometry(screwPts, 48), titanium);
+  const abutment = new Mesh(new CylinderGeometry(R * 0.52, R * 0.82, 0.24, 32), titanium);
+  const ringMat = new MeshBasicMaterial({ color: NITRILE, transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false, side: DoubleSide });
+  const ring = new Mesh(new RingGeometry(R * 1.25, R * 1.9, 48), ringMat);
+  ring.rotation.x = -Math.PI / 2;
+  const implant = new Group();
+  implant.position.set(slot.mesh.position.x, -0.03, slot.mesh.position.z);
+  implant.rotation.y = slot.mesh.rotation.y;
+  implant.add(screw, abutment, ring);
+  model.add(implant);
 
   // point cloud sampled over the whole model surface
   const cloudPos = [];
   const tmp = new Vector3();
   model.updateMatrixWorld(true);
-  [gum, ...teeth].forEach((mesh) => {
+  [gum, ...teeth].forEach((mesh) => { // the implant slot is left empty in the scan
     const sampler = new MeshSurfaceSampler(mesh).build();
     const n = mesh === gum ? 2600 : 240;
     for (let i = 0; i < n; i++) {
@@ -327,10 +356,48 @@ function start(host) {
   let scanElapsed = 0;
   let last = null;
   let scanDone = reduceMotion;
+  let implantT = reduceMotion ? 99 : 0;
+  const IMPLANT_END = 3.4;
+  const stageHost = host.parentElement;
+  const setStage = (s) => {
+    if (stageHost.dataset.stage !== s) stageHost.dataset.stage = s;
+  };
+  function resetParts() {
+    slot.mesh.visible = false;
+    screw.visible = abutment.visible = false;
+    ringMat.opacity = 0;
+  }
   if (reduceMotion) {
     solidClip.constant = 100;
     cloudClip.constant = -100;
     cloud.visible = false;
+    beam.visible = line.visible = false;
+    screw.visible = abutment.visible = false;
+    setStage('done');
+  } else {
+    resetParts();
+    setStage('scan');
+  }
+  const easeOut = (t) => 1 - (1 - t) ** 3;
+  const easeBack = (t) => 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2;
+  const span = (t, a, b) => MathUtils.clamp((t - a) / (b - a), 0, 1);
+  function updateImplant(t) {
+    // 1) socket glows, screw spins down into the gum
+    ringMat.opacity = 0.75 * span(t, 0, 0.3) * (1 - span(t, 2.6, 3.2)) * (0.75 + 0.25 * Math.sin(t * 9));
+    const s = easeOut(span(t, 0.15, 1.45));
+    screw.visible = t > 0.1;
+    screw.position.y = MathUtils.lerp(1.7, 0, s);
+    screw.rotation.y = -s * Math.PI * 7;
+    // 2) abutment drops on
+    const a = span(t, 1.4, 1.85);
+    abutment.visible = t > 1.35;
+    abutment.position.y = MathUtils.lerp(1.2, 0.14, easeOut(a));
+    // 3) crown settles with a small bounce and a blue glow that fades
+    const c = span(t, 1.9, 2.55);
+    slot.mesh.visible = t > 1.85;
+    slot.mesh.position.y = slot.y + (1 - easeBack(c)) * 1.1;
+    slot.mesh.material.emissiveIntensity = 0.55 * (1 - span(t, 2.4, 3.3));
+    setStage(t < 1.85 ? 'implant' : t < 2.6 ? 'crown' : 'done');
   }
   const pointer = new Vector2();
   const eased = new Vector2();
@@ -378,12 +445,18 @@ function start(host) {
         beam.visible = line.visible = false;
         host.classList.add('is-scanned');
       }
+    } else if (implantT < IMPLANT_END) {
+      implantT += dt / 1000;
+      updateImplant(implantT);
     }
-    // idle drift + pointer follow
+    // idle drift + pointer follow, turning towards the implant while it goes in
     eased.lerp(pointer, 0.06);
     const settle = scanDone ? 1 : 0.25;
-    model.rotation.y = (Math.sin(t * 0.32) * 0.16 + eased.x * 0.28) * settle;
-    model.rotation.x = eased.y * 0.07 * settle;
+    const focus = scanDone ? span(implantT, 0, 0.6) * (1 - span(implantT, 2.7, 3.4)) : 0;
+    const scroll = MathUtils.clamp(window.scrollY / (window.innerHeight * 0.9), 0, 1);
+    const idleY = (Math.sin(t * 0.32) * 0.16 + eased.x * 0.28) * settle;
+    model.rotation.y = MathUtils.lerp(idleY, -0.5, focus) + scroll * 0.7;
+    model.rotation.x = eased.y * 0.07 * settle + scroll * 0.32;
     model.position.y = Math.sin(t * 0.9) * 0.035;
     render();
     if (visible && !reduceMotion) raf = requestAnimationFrame(frame);
@@ -397,6 +470,24 @@ function start(host) {
     if (visible) play();
   }).observe(host);
   document.addEventListener('visibilitychange', play);
+  function replay() {
+    if (reduceMotion) return;
+    scanElapsed = 0;
+    implantT = 0;
+    scanDone = false;
+    last = null;
+    cloud.visible = beam.visible = line.visible = true;
+    solidClip.constant = X0;
+    cloudClip.constant = -X0;
+    slot.mesh.position.y = slot.y;
+    resetParts();
+    setStage('scan');
+    host.classList.remove('is-scanned');
+    play();
+  }
+  const replayBtn = document.querySelector('[data-hero-replay]');
+  if (replayBtn) replayBtn.addEventListener('click', replay);
+
   new ResizeObserver(resize).observe(host);
   resize();
   renderer.compile(scene, camera); // compile shaders up front so the scan starts smoothly

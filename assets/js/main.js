@@ -116,6 +116,14 @@
   }
 
   /* Prices ------------------------------------------------------------ */
+  // one photo per category: [file, height at 800px wide]
+  const CAT_PHOTOS = {
+    general: ['hygiene', 597],
+    restorative: ['exam', 597],
+    cosmetic: ['smile', 597],
+    surgery: ['implant', 597],
+    kids: ['kids', 597],
+  };
   function renderPrices() {
     $('priceList').innerHTML = K.CATEGORIES.map((c) => {
       const rows = K.SERVICES.filter((s) => s.cat === c.id)
@@ -128,7 +136,11 @@
           </li>`
         )
         .join('');
-      return `<div class="price-group"><h3>${esc(K.L(c.name))}</h3><ul>${rows}</ul></div>`;
+      const ph = CAT_PHOTOS[c.id];
+      const thumb = ph
+        ? `<figure class="price-thumb"><img src="assets/img/photos/${ph[0]}-800.webp" width="800" height="${ph[1]}" loading="lazy" decoding="async" alt="" /></figure>`
+        : '';
+      return `<div class="price-group"><div class="price-cat"><h3>${esc(K.L(c.name))}</h3>${thumb}</div><ul>${rows}</ul></div>`;
     }).join('');
   }
 

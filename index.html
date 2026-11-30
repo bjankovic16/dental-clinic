@@ -10,6 +10,9 @@
   <link rel="preload" href="assets/fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/onest-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/css/styles.css" />
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -79,6 +82,17 @@
         <div class="hero-visual">
           <svg class="arch" id="arch" viewBox="0 0 460 330" aria-hidden="true"></svg>
           <div class="hero-3d" id="hero3d" aria-hidden="true"></div>
+          <div class="hero-stage-bar">
+            <ol class="hero-stages" aria-hidden="true">
+              <li data-s="scan" data-i18n="stScan">3D scan</li>
+              <li data-s="implant" data-i18n="stImplant">Implant</li>
+              <li data-s="crown" data-i18n="stCrown">Crown</li>
+            </ol>
+            <button type="button" class="hero-replay" data-hero-replay>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.7-4"/><path d="M4 3.5v3.2h3.2"/></svg>
+              <span data-i18n="replay">Replay</span>
+            </button>
+          </div>
           <div class="next-card" aria-labelledby="nextTitle">
             <div class="next-head">
               <h2 id="nextTitle" data-i18n="nextTitle">Next free times</h2>
@@ -109,15 +123,34 @@
           <h2 id="studioTitle" data-i18n="studioTitle">Inside the studio</h2>
           <p data-i18n="studioLead">We took over a 1930s flat on Krunska and kept what makes Vračar apartments special: high ceilings, tall windows and oak parquet. Two treatment rooms, one quiet lounge and never a crowded waiting room.</p>
         </div>
-        <div class="studio">
-          <figure class="studio-main">
-            <img src="assets/img/photos/room-800.webp" srcset="assets/img/photos/room-800.webp 800w, assets/img/photos/room-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 720px" width="1600" height="905" loading="lazy" decoding="async" alt="Bright treatment room with a dental chair in indigo upholstery, tall windows onto a tree-lined street and a herringbone oak floor" />
-            <figcaption data-i18n="capRoom">Treatment room one, facing the plane trees on Krunska.</figcaption>
-          </figure>
-          <figure class="studio-side">
-            <img src="assets/img/photos/lounge-800.webp" srcset="assets/img/photos/lounge-800.webp 800w, assets/img/photos/lounge-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 440px" width="1600" height="2000" loading="lazy" decoding="async" alt="Lounge with a curved indigo sofa, a travertine side table, an olive tree and an arched doorway to the reception desk" />
-            <figcaption data-i18n="capLounge">The lounge. Bookings are spaced so you rarely share it.</figcaption>
-          </figure>
+        <div class="gallery">
+          <div class="gallery-track" tabindex="0" role="region" aria-labelledby="studioTitle">
+            <figure class="gallery-slide">
+              <img src="assets/img/photos/room-800.webp" srcset="assets/img/photos/room-800.webp 800w, assets/img/photos/room-1600.webp 1600w" sizes="(max-width: 640px) 90vw, 960px" width="1600" height="905" loading="lazy" decoding="async" alt="Bright treatment room with a dental chair in indigo upholstery, tall windows onto a tree-lined street and a herringbone oak floor" />
+              <figcaption data-i18n="capRoom">Treatment room one, facing the plane trees on Krunska.</figcaption>
+            </figure>
+            <figure class="gallery-slide">
+              <img src="assets/img/photos/lounge-800.webp" srcset="assets/img/photos/lounge-800.webp 800w, assets/img/photos/lounge-1600.webp 1600w" sizes="(max-width: 640px) 80vw, 440px" width="1600" height="2000" loading="lazy" decoding="async" alt="Lounge with a curved indigo sofa, a travertine side table, an olive tree and an arched doorway to the reception desk" />
+              <figcaption data-i18n="capLounge">The lounge. Bookings are spaced so you rarely share it.</figcaption>
+            </figure>
+            <figure class="gallery-slide">
+              <img src="assets/img/photos/kids-800.webp" srcset="assets/img/photos/kids-800.webp 800w, assets/img/photos/kids-1600.webp 1600w" sizes="(max-width: 640px) 90vw, 720px" width="1600" height="1195" loading="lazy" decoding="async" alt="Children’s treatment room with a dusty-rose dental chair, a low shelf of wooden toys and books, and a small play table" />
+              <figcaption data-i18n="capKids">The kids’ room, with books for the waiting part.</figcaption>
+            </figure>
+            <figure class="gallery-slide">
+              <img src="assets/img/photos/steril-800.webp" srcset="assets/img/photos/steril-800.webp 800w, assets/img/photos/steril-1600.webp 1600w" sizes="(max-width: 640px) 90vw, 720px" width="1600" height="1195" loading="lazy" decoding="async" alt="Sterilisation room with an autoclave built into white cabinets and rows of sealed instrument pouches on steel shelves" />
+              <figcaption data-i18n="capSteril">Sterilisation. Every instrument is sealed and dated.</figcaption>
+            </figure>
+          </div>
+          <div class="gallery-ctl">
+            <span class="gallery-progress" aria-hidden="true"><i></i></span>
+            <button type="button" class="icon-btn" data-gal="prev" data-i18n-attr="aria-label:galPrev">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-gal="next" data-i18n-attr="aria-label:galNext">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -241,6 +274,9 @@
             <a class="btn btn-ghost" href="viber://chat?number=%2B381641234567" data-i18n="viberBtn">Viber</a>
           </div>
           <p class="abroad-num">+381 64 123 4567</p>
+          <figure class="abroad-photo">
+            <img src="assets/img/photos/temple-800.webp" srcset="assets/img/photos/temple-800.webp 800w, assets/img/photos/temple-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 480px" width="1600" height="2000" loading="lazy" decoding="async" alt="The white marble Church of Saint Sava in Vračar at golden hour, seen from the park with plane trees and a fountain" data-parallax />
+          </figure>
         </div>
         <ol class="abroad-steps">
           <li><h3 data-i18n="ab1">Send photos or an X-ray</h3><p data-i18n="ab1t">On WhatsApp, Viber or email. A dentist replies within two working days.</p></li>
@@ -286,7 +322,7 @@
         </div>
         </div>
         <figure class="visit-photo">
-          <img src="assets/img/photos/street-800.webp" srcset="assets/img/photos/street-800.webp 800w, assets/img/photos/street-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 520px" width="1600" height="2143" loading="lazy" decoding="async" alt="Early-20th-century building with an ochre facade and a glass entrance door on a plane-tree-lined street in Vračar at golden hour" />
+          <img src="assets/img/photos/street-800.webp" srcset="assets/img/photos/street-800.webp 800w, assets/img/photos/street-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 520px" width="1600" height="2143" loading="lazy" decoding="async" alt="Early-20th-century building with an ochre facade and a glass entrance door on a plane-tree-lined street in Vračar at golden hour" data-parallax />
         </figure>
       </div>
     </section>
@@ -309,6 +345,7 @@
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/booking.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/motion.js"></script>
   <script type="module" src="assets/js/hero3d.min.js"></script>
 </body>
 </html>
