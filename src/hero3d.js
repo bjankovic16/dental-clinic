@@ -194,7 +194,9 @@ function start(host) {
   } catch (e) {
     return; // no WebGL — the SVG arch stays
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  // data-capture="1": no clock of its own; a video renderer steps it frame by frame via window.__hero
+  const capture = host.dataset.capture === '1';
+  renderer.setPixelRatio(capture ? 1 : Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = NeutralToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -459,10 +461,11 @@ function start(host) {
     model.rotation.x = eased.y * 0.07 * settle + scroll * 0.32;
     model.position.y = Math.sin(t * 0.9) * 0.035;
     render();
-    if (visible && !reduceMotion) raf = requestAnimationFrame(frame);
+    if (visible && !reduceMotion && !capture) raf = requestAnimationFrame(frame);
   }
 
   function play() {
+    if (capture) return;
     if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame);
   }
   new IntersectionObserver((entries) => {
@@ -492,7 +495,16 @@ function start(host) {
   resize();
   renderer.compile(scene, camera); // compile shaders up front so the scan starts smoothly
   host.classList.add('is-ready');
-  if (reduceMotion) render();
+  if (capture) {
+    let clock = 0;
+    window.__hero = {
+      step(ms) {
+        clock += ms;
+        frame(t0 + clock);
+      },
+    };
+    render();
+  } else if (reduceMotion) render();
   else setTimeout(play, 250);
 }
 
