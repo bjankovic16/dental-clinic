@@ -15,6 +15,9 @@
     phoneHref: '+381111234567',
     email: 'zdravo@krunadental.rs',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Krunska+52+Beograd',
+    whatsapp: 'https://wa.me/381641234567',
+    viber: 'viber://chat?number=%2B381641234567',
+    eurRate: 117.5, // RSD per EUR (NBS middle rate, late 2026) — used for the "≈ €" hints
     step: 15, // minutes between possible start times
     leadTime: 60, // patients can't book sooner than this many minutes from now
     horizonDays: 60, // how far ahead patients can book
@@ -53,6 +56,11 @@
       desc: { en: 'Tooth-coloured filling, matched to your shade.', sr: 'Bela plomba u boji vašeg zuba.' },
     },
     {
+      id: 'crown', cat: 'restorative', dur: 60, price: 32000, from: true,
+      name: { en: 'Zirconia crown', sr: 'Cirkonijum krunica' },
+      desc: { en: 'Metal-free, milled from your 3D scan.', sr: 'Bez metala, izrađena iz vašeg 3D skena.' },
+    },
+    {
       id: 'rootcanal', cat: 'restorative', dur: 90, price: 14000, from: true,
       name: { en: 'Root canal treatment', sr: 'Lečenje kanala korena' },
       desc: { en: 'Under microscope, usually in one or two visits.', sr: 'Pod mikroskopom, najčešće u jednoj ili dve posete.' },
@@ -63,9 +71,19 @@
       desc: { en: 'In-chair whitening plus a take-home top-up kit.', sr: 'Izbeljivanje u ordinaciji i set za kućnu upotrebu.' },
     },
     {
+      id: 'veneers', cat: 'cosmetic', dur: 60, price: 38000, from: true,
+      name: { en: 'Porcelain veneer', sr: 'Keramička faseta' },
+      desc: { en: 'Per tooth, with a digital preview of your new smile first.', sr: 'Po zubu, uz digitalni prikaz novog osmeha unapred.' },
+    },
+    {
       id: 'implant', cat: 'surgery', dur: 30, price: 0,
       name: { en: 'Implant consultation', sr: 'Konsultacija za implante' },
       desc: { en: '3D scan review and a fixed quote for the whole treatment.', sr: '3D snimak i fiksna ponuda za celu terapiju.' },
+    },
+    {
+      id: 'implantplace', cat: 'surgery', dur: 90, price: 78000, from: true,
+      name: { en: 'Dental implant', sr: 'Zubni implant' },
+      desc: { en: 'Straumann or Megagen, placed through a 3D-printed guide.', sr: 'Straumann ili Megagen, ugrađen kroz 3D štampani vodič.' },
     },
     {
       id: 'ortho', cat: 'kids', dur: 30, price: 4000,
@@ -89,7 +107,7 @@
         sr: 'Četrnaest godina prakse. Poznata po mirnim, objašnjenim pregledima i nevidljivim plombama.',
       },
       bookWith: { en: 'Book with Jovana', sr: 'Zakaži kod dr Jovane' },
-      services: ['checkup', 'hygiene', 'emergency', 'filling', 'rootcanal', 'whitening'],
+      services: ['checkup', 'hygiene', 'emergency', 'filling', 'crown', 'rootcanal', 'whitening', 'veneers'],
       schedule: { 1: [9, 17], 2: [9, 17], 3: [9, 17], 4: [9, 17], 5: [9, 17], 6: [9, 14] },
     },
     {
@@ -100,7 +118,7 @@
         sr: 'Specijalista oralne hirurgije. Svaki implant planira na 3D snimku pre zahvata.',
       },
       bookWith: { en: 'Book with Nikola', sr: 'Zakaži kod dr Nikole' },
-      services: ['checkup', 'emergency', 'filling', 'rootcanal', 'implant'],
+      services: ['checkup', 'emergency', 'filling', 'crown', 'rootcanal', 'implant', 'implantplace'],
       schedule: { 1: [12, 20], 2: [12, 20], 3: [12, 20], 4: [12, 20], 5: [12, 20] },
     },
     {

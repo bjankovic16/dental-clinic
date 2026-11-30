@@ -7,8 +7,15 @@ Static HTML, CSS and JavaScript only: no build step and no dependencies. It runs
 ## What's inside
 
 **Website (`index.html`)**
-- A hero that shows the next free check-up times, framed by a drawn dental arch. Tap a time and it's preselected in the booking form.
-- Treatments and prices, grouped by category, each with a one-tap "Book" button.
+- **3D hero (three.js).** A dental arch model is "scanned in" on load, like an intraoral 3D scan: a point cloud becomes solid enamel as a scanner beam sweeps across. After that it drifts gently and follows the pointer.
+  - Rendering pauses when the hero is off screen.
+  - It respects reduced-motion settings.
+  - Without WebGL it falls back to a drawn SVG arch.
+- Next to the model, the next free check-up times. Tap a time and it's preselected in the booking form.
+- Treatments and prices, grouped by category, each with a one-tap "Book" button. Prices are in RSD with a "≈ €" hint for patients from abroad.
+- **Inside the studio.** A photo gallery of the treatment room and lounge.
+- **Technology.** 3D intraoral scanner, microscope root canals, shade matching and clear aligners.
+- **Coming from abroad?** A 4-step plan for international and diaspora patients (photos → fixed quote in euros → airport pickup → treatment), with WhatsApp and Viber buttons. Leading Belgrade clinics advertise the same services.
 - **Booking calendar**
   - Pick a treatment and a dentist (or "any dentist").
   - The month view shows how full each day is.
@@ -36,7 +43,16 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-Opening `index.html` directly from disk works too.
+Opening `index.html` directly from disk works too, except the 3D model: browsers block JavaScript modules on `file://`, so you'll see the flat SVG arch instead. Serve the folder to see the 3D.
+
+## The 3D hero
+
+The model is generated in code: teeth are shaped from real tooth proportions, and the gum base is extruded along the arch. There are no 3D files to load. The source is [`src/hero3d.js`](src/hero3d.js) and the page loads the bundled `assets/js/hero3d.min.js` (three.js included, ~150 KB gzipped). After editing the source:
+
+```bash
+npm install
+npm run build
+```
 
 ## Deploy on GitHub Pages
 
@@ -52,10 +68,13 @@ All clinic data lives at the top of [`assets/js/store.js`](assets/js/store.js):
 | Opening hours, slot step, booking lead time and horizon | `K.CLINIC.hours`, `step`, `leadTime`, `horizonDays` |
 | Treatments, durations, prices (RSD) | `K.SERVICES` |
 | Dentists, colours, bios, weekly working hours, treatments they do | `K.DOCTORS` |
+| WhatsApp / Viber links, euro exchange rate for "≈ €" hints | `K.CLINIC.whatsapp`, `viber`, `eurRate` |
 
 All interface text, in both languages, is in [`assets/js/i18n.js`](assets/js/i18n.js). Colours and type are CSS variables at the top of [`assets/css/styles.css`](assets/css/styles.css).
 
-The clinic name, address, phone, dentists and demo patients are placeholders. Replace them before going live. Real patient reviews (for example from Google) can be added as a new section.
+The clinic name, address, phone numbers, dentists, implant brands and demo patients are placeholders. Replace them before going live.
+
+**Photos.** The images in `assets/img/photos/` are AI-generated illustrations, and the footer says so. Replace them with real photos of the clinic before launch, so patients see the actual space, and then remove the footer note (`photoNote` in `i18n.js`). Keep the same file names, with an 800 px and a 1600 px WebP of each. Real patient reviews (for example from Google) can be added as a new section.
 
 ## Before using it with real patients
 
@@ -79,5 +98,9 @@ assets/js/i18n.js     translations, formatting helpers
 assets/js/booking.js  patient booking widget
 assets/js/main.js     homepage sections and hero arch
 assets/js/schedule.js staff calendar
+assets/js/hero3d.min.js  bundled 3D hero (built from src/hero3d.js)
+assets/img/photos/    clinic photos, 800 px + 1600 px WebP
+src/hero3d.js         3D hero source (three.js)
+package.json          build script for the 3D hero only
 assets/fonts/         Young Serif + Onest (SIL Open Font License), self-hosted
 ```

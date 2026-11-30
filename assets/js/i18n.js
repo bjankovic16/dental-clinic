@@ -103,6 +103,35 @@
       footStaff: 'Staff schedule',
       footTop: 'Back to top',
 
+      /* studio, technology, abroad */
+      navStudio: 'Studio',
+      studioTitle: 'Inside the studio',
+      studioLead: 'We took over a 1930s flat on Krunska and kept what makes Vračar apartments special: high ceilings, tall windows and oak parquet. Two treatment rooms, one quiet lounge and never a crowded waiting room.',
+      capRoom: 'Treatment room one, facing the plane trees on Krunska.',
+      capLounge: 'The lounge. Bookings are spaced so you rarely share it.',
+      techTitle: 'Equipment that takes out the guesswork',
+      techLead: 'Most of what makes treatment comfortable happens before anything is drilled: a precise scan, a clear view and the right shade.',
+      tech1: '3D scan instead of impression trays',
+      tech1t: 'A two-minute intraoral scan replaces the putty that makes people gag. You see your teeth on screen, and crowns are designed straight from the scan.',
+      tech2: 'Root canals under a microscope',
+      tech2t: 'Up to 25× magnification finds canals the naked eye misses. That is why most root canals here take one or two visits.',
+      tech3: 'Colour matched to your own teeth',
+      tech3t: 'Fillings, veneers and crowns are matched against a porcelain shade guide in daylight, then checked again before they are fixed.',
+      tech4: 'Clear aligners, planned in 3D',
+      tech4t: 'See the end result before you start. Aligners are made from your scan, with a check-in every six to eight weeks.',
+      abroadTitle: 'Coming from abroad?',
+      abroadLead: 'We plan treatment around your flights, so longer work like implants or veneers fits into one or two trips. Prices are shown in euros too.',
+      ab1: 'Send photos or an X-ray',
+      ab1t: 'On WhatsApp, Viber or email. A dentist replies within two working days.',
+      ab2: 'Get a fixed quote in euros',
+      ab2t: 'One price for the whole plan, with the number of visits and days you will need.',
+      ab3: 'We organise the visit',
+      ab3t: 'Airport pickup on the first day and help finding a flat within walking distance.',
+      ab4: 'Treatment and a final check',
+      ab4t: 'Everything is checked before you fly home, and we stay in touch afterwards.',
+      waBtn: 'Message on WhatsApp',
+      viberBtn: 'Viber',
+      photoNote: 'Photos on this page are AI-generated illustrations.',
       /* staff schedule */
       schedTitle: 'Schedule',
       backSite: 'Back to website',
@@ -246,6 +275,34 @@
       footStaff: 'Raspored za osoblje',
       footTop: 'Na vrh',
 
+      navStudio: 'Studio',
+      studioTitle: 'U studiju',
+      studioLead: 'Preuzeli smo stan iz tridesetih u Krunskoj i zadržali ono što vračarske stanove čini posebnim: visoke plafone, visoke prozore i hrastov parket. Dve ordinacije, miran salon i nikad prepuna čekaonica.',
+      capRoom: 'Prva ordinacija, prema platanima u Krunskoj.',
+      capLounge: 'Salon. Termine raspoređujemo tako da ga retko delite.',
+      techTitle: 'Oprema koja ne ostavlja mesta nagađanju',
+      techLead: 'Najveći deo udobne terapije dešava se pre bušenja: precizan sken, jasan pogled i prava boja.',
+      tech1: '3D skener umesto otisne kašike',
+      tech1t: 'Intraoralni sken od dva minuta umesto neprijatne otisne mase. Zube vidite na ekranu, a krunice se projektuju direktno iz skena.',
+      tech2: 'Lečenje kanala pod mikroskopom',
+      tech2t: 'Uvećanje do 25 puta otkriva kanale koje golo oko ne vidi. Zato se većina lečenja kod nas završi u jednoj ili dve posete.',
+      tech3: 'Boja usklađena sa vašim zubima',
+      tech3t: 'Plombe, fasete i krunice usklađujemo po skali boja na dnevnom svetlu i proveravamo još jednom pre cementiranja.',
+      tech4: 'Providni aligneri, planirani u 3D',
+      tech4t: 'Vidite konačan rezultat pre početka. Aligneri se prave iz vašeg skena, sa kontrolom na šest do osam nedelja.',
+      abroadTitle: 'Živite u inostranstvu?',
+      abroadLead: 'Terapiju planiramo prema vašem letu, pa i implanti ili fasete stanu u jedan ili dva dolaska. Cene su prikazane i u evrima.',
+      ab1: 'Pošaljite slike ili snimak',
+      ab1t: 'Preko WhatsApp-a, Vibera ili mejla. Stomatolog odgovara u roku od dva radna dana.',
+      ab2: 'Dobijte fiksnu ponudu u evrima',
+      ab2t: 'Jedna cena za ceo plan, sa brojem poseta i dana koji su vam potrebni.',
+      ab3: 'Organizujemo dolazak',
+      ab3t: 'Prevoz sa aerodroma prvog dana i pomoć oko smeštaja na pešačkoj udaljenosti.',
+      ab4: 'Terapija i završna kontrola',
+      ab4t: 'Sve proveravamo pre vašeg povratka i ostajemo u kontaktu i posle.',
+      waBtn: 'Pišite na WhatsApp',
+      viberBtn: 'Viber',
+      photoNote: 'Fotografije na ovoj stranici su ilustracije generisane veštačkom inteligencijom.',
       schedTitle: 'Raspored',
       backSite: 'Nazad na sajt',
       todayBtn: 'Danas',
@@ -319,6 +376,11 @@
     const p = `${K.fmtNum(svc.price)} RSD`;
     return svc.from ? K.t('from', { p }) : p;
   };
+  /** Euro hint for a price, e.g. "≈ €26" */
+  K.fmtEur = (svc) =>
+    svc.price
+      ? '≈ ' + new Intl.NumberFormat(K.locale(), { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(svc.price / K.CLINIC.eurRate)
+      : '';
   /** Monday-first short weekday names */
   K.weekdayNames = (style) => {
     const monday = new Date(2024, 0, 1); // a Monday

@@ -123,7 +123,7 @@
           (s) => `<li class="price-row">
             <div class="price-name"><strong>${esc(K.L(s.name))}</strong><span>${esc(K.L(s.desc))}</span></div>
             <span class="price-len">${esc(K.t('min', { n: s.dur }))}</span>
-            <span class="price-val">${esc(K.fmtPrice(s))}</span>
+            <span class="price-val">${esc(K.fmtPrice(s))}${s.price ? `<small>${esc(K.fmtEur(s))}</small>` : ''}</span>
             <button type="button" class="btn btn-quiet btn-sm" data-book-service="${s.id}" aria-label="${esc(K.t('book'))}: ${esc(K.L(s.name))}">${esc(K.t('book'))}</button>
           </li>`
         )
