@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kruna Dental Studio — dentist in Vračar, Belgrade</title>
+  <meta name="description" content="Check-ups, fillings, implants, braces and whitening in Vračar, Belgrade. See free times in our live calendar and book a visit online in under a minute." />
+  <meta name="theme-color" content="#F1F3F4" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/onest-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dentist",
+    "name": "Kruna Dental Studio",
+    "address": { "@type": "PostalAddress", "streetAddress": "Krunska 52", "postalCode": "11000", "addressLocality": "Beograd", "addressCountry": "RS" },
+    "telephone": "+381 11 123 4567",
+    "openingHours": ["Mo-Fr 09:00-20:00", "Sa 09:00-14:00"],
+    "priceRange": "RSD"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="Kruna Dental Studio">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9.6 3.5C5.8 3.5 3 6.4 3 10.4c0 3.3 1.4 5.6 2.5 7.9.9 1.9 1.3 4.2 1.7 6.6.4 2.5 1 4.6 2.7 4.6 2 0 2.3-2.7 2.7-5.2.3-2.1.8-3.9 3.4-3.9s3.1 1.8 3.4 3.9c.4 2.5.7 5.2 2.7 5.2 1.7 0 2.3-2.1 2.7-4.6.4-2.4.8-4.7 1.7-6.6 1.1-2.3 2.5-4.6 2.5-7.9 0-4-2.8-6.9-6.6-6.9-2.7 0-4.4 1.5-6.4 1.5S12.3 3.5 9.6 3.5Z"/></svg>
+        <span class="brand-text"><span class="brand-name">Kruna</span><span class="brand-sub" data-i18n="brandSub">dental studio</span></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main">
+        <a href="#treatments" data-i18n="navTreatments">Treatments</a>
+        <a href="#booking" data-i18n="navBooking">Booking</a>
+        <a href="#team" data-i18n="navTeam">Dentists</a>
+        <a href="#visit" data-i18n="navVisit">Visit us</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang" role="group" aria-label="Language / Jezik">
+          <button type="button" data-lang="sr" aria-pressed="false">SR</button>
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        </div>
+        <a class="btn btn-primary btn-sm header-cta" href="#booking" data-i18n="bookCta">Book a visit</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainNav" data-i18n-attr="aria-label:navMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -------------------------------------------------------- -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 data-i18n="heroTitle">Calm, careful dentistry in the heart of Vračar</h1>
+          <p class="lead" data-i18n="heroLead">Check-ups, fillings, implants, braces and whitening under one roof. Pick a time from our live calendar and you’re booked, no phone tag.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#booking" data-i18n="bookCta">Book a visit</a>
+            <a class="btn btn-ghost" href="#treatments" data-i18n="heroPrices">See prices</a>
+          </div>
+          <ul class="hero-meta">
+            <li>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.6 6-10A6 6 0 0 0 4 8c0 4.4 6 10 6 10Zm0-7.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>
+              <span>Krunska 52, Beograd</span>
+            </li>
+            <li>
+              <svg class="icon-stroke" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M10 6v4.3l2.8 1.7"/></svg>
+              <span data-i18n="heroHours">Mon–Fri 9–20, Sat 9–14</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <svg class="arch" id="arch" viewBox="0 0 460 330" aria-hidden="true"></svg>
+          <div class="next-card" aria-labelledby="nextTitle">
+            <div class="next-head">
+              <h2 id="nextTitle" data-i18n="nextTitle">Next free times</h2>
+              <span class="next-for" data-i18n="nextFor">for a check-up</span>
+            </div>
+            <ul class="next-list" id="nextList"></ul>
+            <a class="next-all" href="#booking" data-i18n="nextAll">Open the full calendar</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Treatments --------------------------------------------------- -->
+    <section class="section" id="treatments" aria-labelledby="treatTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="treatTitle" data-i18n="treatTitle">Treatments and prices</h2>
+          <p data-i18n="treatLead">Prices are in dinars. You get a written estimate before any longer treatment starts, and the price on it is the price you pay.</p>
+        </div>
+        <div class="price-list" id="priceList"></div>
+      </div>
+    </section>
+
+    <!-- Booking ------------------------------------------------------ -->
+    <section class="section section-booking" id="booking" aria-labelledby="bookTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="bookTitle" data-i18n="bookTitle">Book a visit</h2>
+          <p data-i18n="bookLead">Choose a treatment and a dentist, then a day. Taken times stay visible, so you can see how the week really looks.</p>
+        </div>
+
+        <div class="booker" id="booker">
+          <div class="booker-controls">
+            <label class="field field-select">
+              <span class="field-label" data-i18n="fTreatment">Treatment</span>
+              <select id="bkService"></select>
+            </label>
+            <fieldset class="field">
+              <legend class="field-label" data-i18n="fDentist">Dentist</legend>
+              <div class="doc-picker" id="bkDoctors"></div>
+            </fieldset>
+          </div>
+
+          <div class="booker-body">
+            <div class="cal" id="bkCal">
+              <div class="cal-head">
+                <button type="button" class="icon-btn" id="bkPrev" data-i18n-attr="aria-label:prevMonth">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
+                </button>
+                <h3 class="cal-title" id="bkMonth" aria-live="polite"></h3>
+                <button type="button" class="icon-btn" id="bkNext" data-i18n-attr="aria-label:nextMonth">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg>
+                </button>
+              </div>
+              <div class="cal-grid" id="bkGrid"></div>
+              <ul class="cal-legend">
+                <li><i class="lg lg-free"></i><span data-i18n="legFree">Plenty free</span></li>
+                <li><i class="lg lg-busy"></i><span data-i18n="legBusy">Filling up</span></li>
+                <li><i class="lg lg-full"></i><span data-i18n="legFull">Fully booked</span></li>
+              </ul>
+            </div>
+
+            <div class="day" id="bkDay" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="mine" id="bkMine" hidden>
+          <div class="mine-head">
+            <h3 data-i18n="mineTitle">Your bookings</h3>
+            <span data-i18n="mineNote">Saved in this browser.</span>
+          </div>
+          <ul class="mine-list" id="bkMineList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- First visit -------------------------------------------------- -->
+    <section class="section" aria-labelledby="visitTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="visitTitle" data-i18n="visitTitle">Your first visit</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3 data-i18n="step1">Book online</h3>
+            <p data-i18n="step1t">Pick a time that suits you. A text confirmation arrives straight away.</p>
+          </li>
+          <li>
+            <h3 data-i18n="step2">Exam and X-ray</h3>
+            <p data-i18n="step2t">A relaxed 30-minute check-up with a low-dose digital X-ray, so nothing is guessed.</p>
+          </li>
+          <li>
+            <h3 data-i18n="step3">A clear plan</h3>
+            <p data-i18n="step3t">You leave with a written treatment plan and fixed prices. No surprises on the bill.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Team --------------------------------------------------------- -->
+    <section class="section" id="team" aria-labelledby="teamTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="teamTitle" data-i18n="teamTitle">The dentists</h2>
+          <p data-i18n="teamLead">Three dentists, one shared calendar. Book a specific person or let us pick whoever is free first.</p>
+        </div>
+        <div class="team" id="teamList"></div>
+      </div>
+    </section>
+
+    <!-- Visit -------------------------------------------------------- -->
+    <section class="section section-visit" id="visit" aria-labelledby="findTitle">
+      <div class="wrap visit-grid">
+        <div class="visit-copy">
+          <h2 id="findTitle" data-i18n="findTitle">Visit us</h2>
+          <p class="lead" data-i18n="findLead">Five minutes’ walk from Kalenić market, with street parking nearby. The studio is on the ground floor with step-free access.</p>
+          <address class="contact">
+            <span class="contact-line">Krunska 52, 11000 Beograd</span>
+            <a class="contact-line" href="tel:+381111234567">+381 11 123 4567</a>
+            <a class="contact-line" href="mailto:zdravo@krunadental.rs">zdravo@krunadental.rs</a>
+          </address>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="tel:+381111234567" data-i18n="callUs">Call us</a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Krunska+52+Beograd" target="_blank" rel="noopener" data-i18n="directions">Get directions</a>
+          </div>
+        </div>
+        <div class="hours-card">
+          <h3 data-i18n="hoursTitle">Opening hours</h3>
+          <table class="hours" id="hoursTable"></table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>© <span id="year">2026</span> Kruna Dental Studio. <span data-i18n="footRights">All rights reserved.</span></p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="schedule.html" data-i18n="footStaff">Staff schedule</a>
+        <a href="#top" data-i18n="footTop">Back to top</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/booking.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

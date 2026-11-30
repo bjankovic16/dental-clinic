@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Schedule — Kruna Dental Studio</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#F1F3F4" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/onest-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="sched-page">
+  <a class="skip" href="#scBoard" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header is-scrolled">
+    <div class="wrap-wide header-row">
+      <a class="brand" href="index.html" aria-label="Kruna Dental Studio">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9.6 3.5C5.8 3.5 3 6.4 3 10.4c0 3.3 1.4 5.6 2.5 7.9.9 1.9 1.3 4.2 1.7 6.6.4 2.5 1 4.6 2.7 4.6 2 0 2.3-2.7 2.7-5.2.3-2.1.8-3.9 3.4-3.9s3.1 1.8 3.4 3.9c.4 2.5.7 5.2 2.7 5.2 1.7 0 2.3-2.1 2.7-4.6.4-2.4.8-4.7 1.7-6.6 1.1-2.3 2.5-4.6 2.5-7.9 0-4-2.8-6.9-6.6-6.9-2.7 0-4.4 1.5-6.4 1.5S12.3 3.5 9.6 3.5Z"/></svg>
+        <span class="brand-text"><span class="brand-name">Kruna</span><span class="brand-sub" data-i18n="schedTitle">Schedule</span></span>
+      </a>
+      <div class="header-actions">
+        <div class="lang" role="group" aria-label="Language / Jezik">
+          <button type="button" data-lang="sr" aria-pressed="false">SR</button>
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="index.html" data-i18n="backSite">Back to website</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap-wide sched">
+    <div class="sc-toolbar">
+      <div class="tb-nav">
+        <button type="button" class="btn btn-ghost btn-sm" id="scToday" data-i18n="todayBtn">Today</button>
+        <button type="button" class="icon-btn" id="scPrev" data-i18n-attr="aria-label:prev">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="scNext" data-i18n-attr="aria-label:next">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg>
+        </button>
+        <h1 class="sc-range" id="scRange" aria-live="polite"></h1>
+      </div>
+      <div class="tb-right">
+        <div class="seg-ctl" role="group" data-i18n-attr="aria-label:schedTitle">
+          <button type="button" data-view="day" data-i18n="vDay">Day</button>
+          <button type="button" data-view="week" data-i18n="vWeek">Week</button>
+          <button type="button" data-view="month" data-i18n="vMonth">Month</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="scNew">
+          <svg class="plus" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+          <span data-i18n="newAppt">New appointment</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sc-filters" role="group" data-i18n-attr="aria-label:showDentists" id="scFilters"></div>
+
+    <div class="sched-layout">
+      <section class="sc-board" id="scBoard" tabindex="-1"></section>
+
+      <aside class="sc-side">
+        <div class="side-block">
+          <h2 data-i18n="todayList">Today</h2>
+          <p class="side-date" id="scTodayDate"></p>
+          <ul class="side-list" id="scTodayList"></ul>
+        </div>
+        <div class="side-block">
+          <h2 data-i18n="inView">In this view</h2>
+          <ul class="side-stats" id="scStats"></ul>
+        </div>
+        <div class="side-block side-actions" id="scActions"></div>
+        <p class="side-note" data-i18n="demoNote">Demo: appointments are saved in this browser only.</p>
+      </aside>
+    </div>
+  </main>
+
+  <dialog class="sc-dialog" id="scDialog" aria-labelledby="scDlgTitle">
+    <form id="scForm" novalidate>
+      <div class="dlg-head">
+        <h2 id="scDlgTitle"></h2>
+        <button type="button" class="icon-btn" data-close data-i18n-attr="aria-label:close">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+        </button>
+      </div>
+      <div class="form-grid">
+        <label class="field field-wide"><span class="field-label" data-i18n="fPatient">Patient</span>
+          <input name="patient" autocomplete="off" required /></label>
+        <label class="field"><span class="field-label" data-i18n="fPhone">Phone</span>
+          <input name="phone" type="tel" autocomplete="off" /></label>
+        <label class="field"><span class="field-label" data-i18n="fTreatment">Treatment</span>
+          <select name="service"></select></label>
+        <label class="field"><span class="field-label" data-i18n="fDentist">Dentist</span>
+          <select name="doctor"></select></label>
+        <label class="field"><span class="field-label" data-i18n="fDate">Date</span>
+          <input name="date" type="date" required /></label>
+        <label class="field"><span class="field-label" data-i18n="fStart">Start</span>
+          <input name="start" type="time" step="900" required /></label>
+        <label class="field"><span class="field-label" data-i18n="fDur">Length</span>
+          <select name="dur"></select></label>
+        <label class="field field-wide"><span class="field-label" data-i18n="fNoteStaff">Note</span>
+          <textarea name="note" rows="2"></textarea></label>
+      </div>
+      <p class="form-error" id="scErr" role="alert" hidden></p>
+      <div class="dlg-actions">
+        <button type="button" class="btn btn-quiet btn-sm" id="scDel" hidden></button>
+        <span class="dlg-spacer"></span>
+        <button type="button" class="btn btn-ghost btn-sm" data-close data-i18n="close">Close</button>
+        <button type="submit" class="btn btn-primary btn-sm" data-i18n="save">Save appointment</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/schedule.js"></script>
+</body>
+</html>
