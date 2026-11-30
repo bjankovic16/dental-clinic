@@ -13,6 +13,7 @@
     start: null, // minutes
     slotDoctor: null,
     done: null, // appointment just booked
+    sent: null, // endpoint delivery: 'pending' | 'ok' | 'fail' (null = WhatsApp hand-off)
     error: null,
     cancelAsk: null,
     form: { name: '', phone: '', email: '', note: '' },
@@ -198,20 +199,59 @@
     </form>`;
   }
 
+  /** The booking as a message the clinic can read at a glance. */
+  function bookingMessage(a) {
+    const s = K.service(a.service);
+    return [
+      K.t('waIntro'),
+      '',
+      K.L(s.name),
+      `${longDate(a.date)}, ${K.fmtTime(a.start)}`,
+      K.doctor(a.doctor).name,
+      `${K.t('waName')}: ${a.patient}`,
+      `${K.t('waPhone')}: ${a.phone}`,
+      a.note ? `${K.t('waNote')}: ${a.note}` : '',
+    ].filter((x, i) => x || i === 1).join('\n');
+  }
+  K.waLink = (text) => `https://wa.me/${K.CLINIC.whatsappNumber}?text=${encodeURIComponent(text)}`;
+
   function doneHtml() {
     const a = state.done;
     const s = K.service(a.service);
+    const delivered = state.sent === 'ok' || state.sent === 'pending';
+    const viaWa = !delivered; // no endpoint configured, or it failed
     return `<div class="done">
       <svg class="done-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="m15 24.5 6 6 12-13"/></svg>
-      <h3 tabindex="-1" id="bkDoneTitle">${esc(K.t('doneTitle'))}</h3>
+      <h3 tabindex="-1" id="bkDoneTitle">${esc(K.t(viaWa ? 'doneTitleWa' : 'doneTitle'))}</h3>
       <p class="done-when">${esc(longDate(a.date))}, ${K.fmtTime(a.start)}</p>
       <p>${esc(K.t('summary', { svc: K.L(s.name), doc: K.doctor(a.doctor).name }))}</p>
-      <p class="muted">${esc(K.t('doneText'))}</p>
+      <p class="muted">${esc(K.t(state.sent === 'fail' ? 'sendFail' : viaWa ? 'doneTextWa' : 'doneText'))}</p>
       <div class="done-actions">
-        <button type="button" class="btn btn-primary btn-sm" data-act="ics" data-id="${a.id}">${esc(K.t('addCal'))}</button>
-        <button type="button" class="btn btn-ghost btn-sm" data-act="again">${esc(K.t('bookAnother'))}</button>
+        ${viaWa ? `<a class="btn btn-primary btn-sm btn-wa" href="${esc(K.waLink(bookingMessage(a)))}" target="_blank" rel="noopener" data-track="whatsapp_booking">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M8.6 8.4c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.2-.2.3 0 .6.5.8 1.1 1.5 2 2 .3.2.5.1.6 0l.6-.7c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.3.4.5 0 .5-.2 1.2-.8 1.5-.5.3-1.4.5-3-.2-1.7-.8-2.9-2.3-3.6-3.5-.6-1-.6-2-.4-2.8Z"/></svg>
+            ${esc(K.t('sendWa'))}</a>` : ''}
+        <button type="button" class="btn ${viaWa ? 'btn-ghost' : 'btn-primary'} btn-sm" data-act="ics" data-id="${a.id}">${esc(K.t('addCal'))}</button>
+        <button type="button" class="btn btn-quiet btn-sm" data-act="again">${esc(K.t('bookAnother'))}</button>
       </div>
     </div>`;
+  }
+
+  function deliver(a) {
+    const url = K.CLINIC.booking && K.CLINIC.booking.endpoint;
+    if (!url) {
+      state.sent = null;
+      return;
+    }
+    state.sent = 'pending';
+    const s = K.service(a.service);
+    fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ ...a, serviceName: K.L(s.name), doctorName: K.doctor(a.doctor).name, when: `${longDate(a.date)}, ${K.fmtTime(a.start)}`, message: bookingMessage(a) }),
+    })
+      .then((r) => (state.sent = r.ok ? 'ok' : 'fail'))
+      .catch(() => (state.sent = 'fail'))
+      .finally(() => state.done && state.done.id === a.id && render());
   }
 
   function renderDay() {
@@ -349,6 +389,7 @@
       if (slot) {
         state.start = Number(slot.dataset.start);
         state.slotDoctor = pickDoctor(slot.dataset.docs.split(','), state.date);
+        K.track('booking_slot_selected', { service: state.service });
         state.error = null;
         focusAfter = `[data-start="${state.start}"]`;
         render();
@@ -409,6 +450,8 @@
       }
       K.store.addMine(res.appt.id);
       state.done = res.appt;
+      deliver(res.appt);
+      K.track('booking_completed', { service: s.id, doctor: res.appt.doctor, value: s.price, currency: 'RSD' });
       state.start = null;
       state.form.note = '';
       focusAfter = '#bkDoneTitle';

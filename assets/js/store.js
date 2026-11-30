@@ -18,6 +18,13 @@
     whatsapp: 'https://wa.me/381641234567',
     viber: 'viber://chat?number=%2B381641234567',
     eurRate: 117.5, // RSD per EUR (NBS middle rate, late 2026) — used for the "≈ €" hints
+    whatsappNumber: '381641234567',
+    // How a booking reaches the clinic:
+    //   endpoint: '' → the patient sends it to the clinic's WhatsApp with one tap (works with no server)
+    //   endpoint: 'https://…' → bookings are POSTed there as JSON (Formspree, Google Apps Script, your API)
+    booking: { endpoint: '' },
+    // Paste IDs to switch on tracking for ads (left empty = no third-party scripts)
+    analytics: { ga4: '', metaPixel: '' },
     step: 15, // minutes between possible start times
     leadTime: 60, // patients can't book sooner than this many minutes from now
     horizonDays: 60, // how far ahead patients can book

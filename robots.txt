@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /schedule.html
+
+Sitemap: https://bjankovic16.github.io/dental-clinic/sitemap.xml

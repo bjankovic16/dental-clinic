@@ -3,11 +3,14 @@
   "private": true,
   "description": "Kruna Dental Studio website. The site itself needs no build; only the 3D hero is bundled.",
   "scripts": {
-    "build": "esbuild src/hero3d.js --bundle --format=esm --minify --target=es2020 --legal-comments=none --outfile=assets/js/hero3d.min.js --banner:js=\"/* Kruna hero 3D. Includes three.js r187, MIT License, https://threejs.org */\"",
+    "build": "npm run build:3d && npm run build:pages",
+    "build:3d": "esbuild src/hero3d.js --bundle --format=esm --minify --target=es2020 --legal-comments=none --outfile=assets/js/hero3d.min.js --banner:js=\"/* Kruna hero 3D. Includes three.js r187, MIT License, https://threejs.org */\"",
+    "build:pages": "node scripts/build-pages.mjs",
     "serve": "python3 -m http.server 8000"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
     "three": "0.187.0"
-  }
+  },
+  "homepage": "https://bjankovic16.github.io/dental-clinic/"
 }

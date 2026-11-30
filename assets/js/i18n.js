@@ -103,6 +103,54 @@
       footStaff: 'Staff schedule',
       footTop: 'Back to top',
 
+      /* redesign + conversion */
+      metaTitle: 'Kruna Dental Studio, dentist in Vračar, Belgrade',
+      metaDesc: 'Check-ups, fillings, implants, braces and whitening in Vračar, Belgrade. See free times in our live calendar and book online in under a minute.',
+      tk1: '3D intraoral scanner',
+      tk2: 'Root canals under a microscope',
+      tk3: 'Straumann and Megagen implants',
+      tk4: 'Clear aligners',
+      tk5: 'Children from age 3',
+      tk6: 'Open on Saturdays',
+      manifesto: 'Most people put off the dentist because of one bad memory. We built a studio around the opposite: quiet rooms, time to talk, and a plan you understand before anything starts.',
+      benStatT: 'for a complete 3D scan of your teeth',
+      benWa: 'Questions? Ask on WhatsApp',
+      benWaT: 'A dentist answers, not a call centre.',
+      estTitle: 'Estimate your treatment',
+      estLead: 'Pick what you need and see a price straight away. Your dentist confirms the final plan after the 3D scan.',
+      estTotal: 'Estimated total',
+      estNote: 'Prices start at the amounts in our price list. No hidden fees.',
+      estSend: 'Send this estimate on WhatsApp',
+      estBook: 'Book a consultation',
+      estEmpty: 'Add a treatment to see an estimate.',
+      estLess: 'Fewer',
+      estMore: 'More',
+      estMsg: 'Hello! I would like a quote for:',
+      bigCta: 'Book your visit.',
+      bigCtaNext: 'Next free time: {t}',
+      dragLbl: 'Drag',
+      faqTitle: 'Questions patients ask',
+      faqLead: 'Short answers to what we hear most. Anything else, ask us on WhatsApp.',
+      faq1q: 'Does it hurt?',
+      faq1a: 'Almost everything is done under local anaesthetic, with a numbing gel first so you barely feel the injection. Tell us if you are nervous and we will go slower and explain every step.',
+      faq2q: 'How much does an implant cost in total?',
+      faq2a: 'An implant with its crown starts at 78,000 RSD. After a free consultation and a 3D scan you get one fixed price for the whole treatment, in writing.',
+      faq3q: 'Can I pay in instalments?',
+      faq3a: 'Yes. We take cash and all major cards, and longer treatments can be split into instalments with participating bank cards.',
+      faq4q: 'Do you treat children?',
+      faq4a: 'Yes, from the age of 3. dr Ana Kostić has a separate kids’ room and keeps first visits short and playful.',
+      faq5q: 'How soon can I get an appointment?',
+      faq5a: 'Usually the same or the next working day. Free times are live in the calendar above. If you are in pain, call us and we will fit you in today.',
+      faq6q: 'Do you work on Saturdays?',
+      faq6a: 'Yes, from 9:00 to 14:00, with dr Jovana Marković and dr Ana Kostić.',
+      doneTitleWa: 'Your time is held',
+      doneTextWa: 'Send the details to our WhatsApp with one tap and we will confirm during opening hours.',
+      sendWa: 'Send to the clinic on WhatsApp',
+      waIntro: 'Hello! I booked a visit on your website:',
+      waName: 'Name',
+      waPhone: 'Phone',
+      waNote: 'Note',
+      sendFail: 'We could not reach the clinic automatically. Please send the booking on WhatsApp.',
       /* studio, technology, abroad */
       stScan: '3D scan',
       stImplant: 'Implant',
@@ -284,6 +332,53 @@
       footStaff: 'Raspored za osoblje',
       footTop: 'Na vrh',
 
+      metaTitle: 'Kruna, stomatološki studio na Vračaru, Beograd',
+      metaDesc: 'Pregledi, plombe, implanti, proteze i izbeljivanje na Vračaru. Pogledajte slobodne termine u kalendaru i zakažite online za minut.',
+      tk1: '3D intraoralni skener',
+      tk2: 'Lečenje kanala pod mikroskopom',
+      tk3: 'Straumann i Megagen implanti',
+      tk4: 'Providni aligneri',
+      tk5: 'Deca od 3 godine',
+      tk6: 'Radimo subotom',
+      manifesto: 'Većina ljudi odlaže zubara zbog jednog lošeg iskustva. Mi smo studio napravili oko suprotnog: tihe sobe, vreme za razgovor i plan koji razumete pre nego što bilo šta počne.',
+      benStatT: 'za kompletan 3D sken vaših zuba',
+      benWa: 'Pitanja? Pišite na WhatsApp',
+      benWaT: 'Odgovara stomatolog, ne call centar.',
+      estTitle: 'Procenite troškove',
+      estLead: 'Izaberite šta vam treba i odmah vidite cenu. Konačan plan stomatolog potvrđuje posle 3D skena.',
+      estTotal: 'Okvirno ukupno',
+      estNote: 'Cene kreću od iznosa iz cenovnika. Bez skrivenih troškova.',
+      estSend: 'Pošalji procenu na WhatsApp',
+      estBook: 'Zakaži konsultaciju',
+      estEmpty: 'Dodajte uslugu da vidite procenu.',
+      estLess: 'Manje',
+      estMore: 'Više',
+      estMsg: 'Zdravo! Želim ponudu za:',
+      bigCta: 'Zakažite posetu.',
+      bigCtaNext: 'Prvi slobodan termin: {t}',
+      dragLbl: 'Prevuci',
+      faqTitle: 'Pitanja koja nam postavljate',
+      faqLead: 'Kratki odgovori na ono što najčešće čujemo. Za sve ostalo pišite nam na WhatsApp.',
+      faq1q: 'Da li boli?',
+      faq1a: 'Skoro sve radimo uz lokalnu anesteziju, a pre nje stavljamo gel, pa ubod jedva osetite. Recite nam ako ste nervozni i radićemo sporije i objasniti svaki korak.',
+      faq2q: 'Koliko ukupno košta implant?',
+      faq2a: 'Implant sa krunicom kreće od 78.000 RSD. Posle besplatne konsultacije i 3D skena dobijate jednu fiksnu cenu za celu terapiju, napismeno.',
+      faq3q: 'Može li na rate?',
+      faq3a: 'Može. Primamo gotovinu i sve veće kartice, a duže terapije možete podeliti na rate karticama banaka sa kojima sarađujemo.',
+      faq4q: 'Da li radite sa decom?',
+      faq4a: 'Da, od treće godine. dr Ana Kostić ima posebnu dečiju sobu i prve posete drži kratkim i zabavnim.',
+      faq5q: 'Koliko brzo mogu da dobijem termin?',
+      faq5a: 'Obično isti ili sledeći radni dan. Slobodni termini su u kalendaru iznad. Ako vas boli, pozovite nas i primićemo vas danas.',
+      faq6q: 'Radite li subotom?',
+      faq6a: 'Da, od 9:00 do 14:00, sa dr Jovanom Marković i dr Anom Kostić.',
+      doneTitleWa: 'Termin je rezervisan',
+      doneTextWa: 'Pošaljite detalje na naš WhatsApp jednim dodirom i potvrdićemo u toku radnog vremena.',
+      sendWa: 'Pošalji klinici na WhatsApp',
+      waIntro: 'Zdravo! Zakazao/la sam termin preko sajta:',
+      waName: 'Ime',
+      waPhone: 'Telefon',
+      waNote: 'Napomena',
+      sendFail: 'Nismo uspeli automatski da pošaljemo termin klinici. Pošaljite ga na WhatsApp.',
       stScan: '3D sken',
       stImplant: 'Implant',
       stCrown: 'Krunica',
@@ -368,6 +463,8 @@
   };
 
   function initialLang() {
+    const forced = document.documentElement.dataset.lang;
+    if (forced === 'sr' || forced === 'en') return forced; // public pages: language comes from the URL
     try {
       const saved = localStorage.getItem('kruna.lang');
       if (saved === 'sr' || saved === 'en') return saved;
@@ -378,7 +475,25 @@
     return /^(sr|hr|bs|sh|cnr)/.test(nav) ? 'sr' : 'en';
   }
 
+  K.DICT = DICT;
   K.lang = initialLang();
+  K.base = document.documentElement.dataset.base || '';
+
+  /** Analytics hook: works with Google Tag Manager / GA4 (gtag) and Meta Pixel when present. */
+  K.track = (event, params) => {
+    const p = params || {};
+    try {
+      if (window.dataLayer) window.dataLayer.push({ event, ...p });
+      if (window.gtag) window.gtag('event', event === 'booking_completed' ? 'generate_lead' : event, p);
+      if (window.fbq) {
+        if (event === 'booking_completed') window.fbq('track', 'Schedule', p);
+        else if (event === 'contact') window.fbq('track', 'Contact', p);
+        else window.fbq('trackCustom', event, p);
+      }
+    } catch (e) {
+      /* never break the page for analytics */
+    }
+  };
   K.locale = () => (K.lang === 'sr' ? 'sr-Latn-RS' : 'en-GB');
   K.t = (key, vars) => {
     let s = (DICT[K.lang] && DICT[K.lang][key]) || DICT.en[key] || key;
@@ -417,8 +532,12 @@
       });
     });
     document.documentElement.lang = K.lang === 'sr' ? 'sr-Latn' : 'en';
-    document.querySelectorAll('[data-lang]').forEach((btn) => {
+    document.querySelectorAll('button[data-lang]').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(btn.dataset.lang === K.lang));
+    });
+    document.querySelectorAll('[data-lang-link]').forEach((a) => {
+      if (a.dataset.langLink === K.lang) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
     });
   };
 
@@ -434,7 +553,7 @@
   };
 
   document.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-lang]');
+    const btn = e.target.closest('button[data-lang]'); // <html data-lang> marks the page language, not a switch
     if (btn) K.setLang(btn.dataset.lang);
   });
 

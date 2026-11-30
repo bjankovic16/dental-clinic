@@ -8,7 +8,11 @@
 
   /* Header ----------------------------------------------------------- */
   const header = document.querySelector('.site-header');
-  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+  const onScroll = () => {
+    header.classList.toggle('is-scrolled', window.scrollY > 8);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    header.style.setProperty('--progress', max > 0 ? (window.scrollY / max).toFixed(4) : 0);
+  };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
@@ -116,6 +120,11 @@
   }
 
   /* Prices ------------------------------------------------------------ */
+  // photo shown next to the cursor when hovering a treatment (desktop)
+  const SVC_PHOTO = {
+    checkup: 'exam', hygiene: 'hygiene', emergency: 'exam', filling: 'exam', crown: 'shade', rootcanal: 'microscope',
+    whitening: 'smile', veneers: 'shade', implant: 'implant', implantplace: 'implant', ortho: 'aligners', kids: 'kids',
+  };
   // one photo per category: [file, height at 800px wide]
   const CAT_PHOTOS = {
     general: ['hygiene', 597],
@@ -128,7 +137,7 @@
     $('priceList').innerHTML = K.CATEGORIES.map((c) => {
       const rows = K.SERVICES.filter((s) => s.cat === c.id)
         .map(
-          (s) => `<li class="price-row">
+          (s) => `<li class="price-row" data-photo="${SVC_PHOTO[s.id] || ''}">
             <div class="price-name"><strong>${esc(K.L(s.name))}</strong><span>${esc(K.L(s.desc))}</span></div>
             <span class="price-len">${esc(K.t('min', { n: s.dur }))}</span>
             <span class="price-val">${esc(K.fmtPrice(s))}${s.price ? `<small>${esc(K.fmtEur(s))}</small>` : ''}</span>
@@ -138,7 +147,7 @@
         .join('');
       const ph = CAT_PHOTOS[c.id];
       const thumb = ph
-        ? `<figure class="price-thumb"><img src="assets/img/photos/${ph[0]}-800.webp" width="800" height="${ph[1]}" loading="lazy" decoding="async" alt="" /></figure>`
+        ? `<figure class="price-thumb"><img src="${K.base}assets/img/photos/${ph[0]}-800.webp" width="800" height="${ph[1]}" loading="lazy" decoding="async" alt="" /></figure>`
         : '';
       return `<div class="price-group"><div class="price-cat"><h3>${esc(K.L(c.name))}</h3>${thumb}</div><ul>${rows}</ul></div>`;
     }).join('');
@@ -194,17 +203,198 @@
     }
   });
 
+  /* Hover preview on the price list (desktop with a precise pointer) ---- */
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine) {
+    const prev = document.createElement('div');
+    prev.className = 'hover-preview';
+    prev.setAttribute('aria-hidden', 'true');
+    prev.innerHTML = '<img alt="" />';
+    document.body.appendChild(prev);
+    const img = prev.firstChild;
+    let tx = 0, ty = 0, x = 0, y = 0, on = false, raf = 0;
+    const loop = () => {
+      x += (tx - x) * 0.18;
+      y += (ty - y) * 0.18;
+      prev.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${(tx - x) * 0.04}deg)`;
+      raf = on || Math.abs(tx - x) > 0.5 ? requestAnimationFrame(loop) : 0;
+    };
+    const list = $('priceList');
+    list.addEventListener('mousemove', (e) => {
+      const row = e.target.closest('.price-row');
+      tx = e.clientX + 28;
+      ty = e.clientY - 110;
+      if (!row || !row.dataset.photo) {
+        on = false;
+        prev.classList.remove('is-on');
+        return;
+      }
+      const src = `${K.base}assets/img/photos/${row.dataset.photo}-800.webp`;
+      if (!img.src.endsWith(src.replace(/^\.\.\//, ''))) img.src = src;
+      if (!on) {
+        on = true;
+        if (!prev.classList.contains('is-on')) { x = tx; y = ty; }
+        prev.classList.add('is-on');
+      }
+      if (!raf) raf = requestAnimationFrame(loop);
+    });
+    list.addEventListener('mouseleave', () => {
+      on = false;
+      prev.classList.remove('is-on');
+    });
+  }
+
+  /* Treatment estimator ------------------------------------------------- */
+  const EST = ['implantplace', 'crown', 'veneers', 'filling', 'rootcanal', 'whitening', 'hygiene', 'checkup'];
+  const qty = { checkup: 1 };
+  function estTotal() {
+    return EST.reduce((sum, id) => sum + (qty[id] || 0) * K.service(id).price, 0);
+  }
+  function renderEstimator() {
+    const box = $('estimator');
+    if (!box) return;
+    const total = estTotal();
+    const anyFrom = EST.some((id) => qty[id] && K.service(id).from);
+    const rows = EST.map((id) => {
+      const s = K.service(id);
+      const n = qty[id] || 0;
+      return `<li class="est-row${n ? ' is-on' : ''}">
+        <div class="est-name"><strong>${esc(K.L(s.name))}</strong><span>${esc(K.fmtPrice(s))}</span></div>
+        <div class="stepper" role="group" aria-label="${esc(K.L(s.name))}">
+          <button type="button" data-est="${id}" data-d="-1" aria-label="${esc(K.t('estLess'))}"${n ? '' : ' disabled'}>−</button>
+          <output aria-live="polite">${n}</output>
+          <button type="button" data-est="${id}" data-d="1" aria-label="${esc(K.t('estMore'))}">+</button>
+        </div>
+      </li>`;
+    }).join('');
+    const eur = total ? '≈ ' + new Intl.NumberFormat(K.locale(), { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(total / K.CLINIC.eurRate) : '';
+    const totalTxt = total ? `${anyFrom ? K.t('from', { p: '' }).trim() + ' ' : ''}${K.fmtNum(total)} RSD` : '';
+    const lines = EST.filter((id) => qty[id]).map((id) => `${qty[id]} × ${K.L(K.service(id).name)}`);
+    const msg = [K.t('estMsg'), ...lines, totalTxt ? `${K.t('estTotal')}: ${totalTxt} (${eur})` : ''].join('\n');
+    box.innerHTML = `<ul class="est-list">${rows}</ul>
+      <div class="est-sum">
+        <div class="est-total"><span>${esc(K.t('estTotal'))}</span>
+          <b>${total ? esc(totalTxt) : '—'}</b><small>${total ? esc(eur) : esc(K.t('estEmpty'))}</small></div>
+        <p class="est-note">${esc(K.t('estNote'))}</p>
+        <div class="est-actions">
+          <a class="btn btn-wa-solid${total ? '' : ' is-disabled'}" href="${total ? esc(K.waLink(msg)) : '#estimate'}" target="_blank" rel="noopener" data-track="whatsapp_estimate"${total ? '' : ' aria-disabled="true"'}>${esc(K.t('estSend'))}</a>
+          <button type="button" class="btn btn-ghost-light" data-est-book>${esc(K.t('estBook'))}</button>
+        </div>
+      </div>`;
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-est]');
+    if (b) {
+      const id = b.dataset.est;
+      qty[id] = Math.max(0, Math.min(16, (qty[id] || 0) + Number(b.dataset.d)));
+      renderEstimator();
+      const again = document.querySelector(`[data-est="${id}"][data-d="${b.dataset.d}"]`);
+      if (again && !again.disabled) again.focus();
+      else {
+        const other = document.querySelector(`[data-est="${id}"][data-d="1"]`);
+        if (other) other.focus();
+      }
+      return;
+    }
+    if (e.target.closest('[data-est-book]')) K.booking.preselect({ service: qty.implantplace ? 'implant' : 'checkup' });
+    const dis = e.target.closest('.is-disabled');
+    if (dis) e.preventDefault();
+  });
+
+  /* Sticky call-to-action bar on phones --------------------------------- */
+  const sticky = $('stickyCta');
+  if (sticky) {
+    const hideFor = ['booking', 'visit', 'estimate'].map((id) => $(id)).filter(Boolean).concat([...document.querySelectorAll('.big-cta, .site-footer')]);
+    const inView = new Set();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => (en.isIntersecting ? inView.add(en.target) : inView.delete(en.target)));
+      update();
+    });
+    hideFor.forEach((el) => io.observe(el));
+    const update = () => {
+      const show = window.scrollY > window.innerHeight * 0.9 && inView.size === 0;
+      sticky.classList.toggle('is-on', show);
+      if (show) sticky.removeAttribute('inert');
+      else sticky.setAttribute('inert', '');
+    };
+    window.addEventListener('scroll', update, { passive: true });
+  }
+
+  /* Contact clicks feed the ad tracking --------------------------------- */
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const h = a.getAttribute('href');
+    if (/^tel:/.test(h)) K.track('contact', { method: 'phone' });
+    else if (/wa\.me\//.test(h)) K.track('contact', { method: 'whatsapp', where: a.dataset.track || 'link' });
+    else if (/^viber:/.test(h)) K.track('contact', { method: 'viber' });
+    else if (/google\.com\/maps/.test(h)) K.track('directions');
+  });
+
+  /* Language links keep the section you are looking at ------------------ */
+  document.querySelectorAll('[data-lang-link]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      if (location.hash) {
+        e.preventDefault();
+        window.location.href = a.getAttribute('href').split('#')[0] + location.hash;
+      }
+    })
+  );
+
+  /* Optional analytics (only when IDs are set in store.js) --------------- */
+  const an = K.CLINIC.analytics || {};
+  if (an.ga4) {
+    const sc = document.createElement('script');
+    sc.async = true;
+    sc.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(an.ga4)}`;
+    document.head.appendChild(sc);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', an.ga4);
+  }
+  if (an.metaPixel) {
+    /* eslint-disable */
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', an.metaPixel);
+    window.fbq('track', 'PageView');
+  }
+
+  /* Kinetic hero headline: words rise out of masks ---------------------- */
+  function splitHeadline() {
+    const h = document.querySelector('.kinetic');
+    if (!h || h.dataset.split) return;
+    h.dataset.split = '1';
+    const words = h.textContent.trim().split(/\s+/);
+    h.setAttribute('aria-label', h.textContent.trim());
+    h.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ');
+  }
+
+  function renderBigNext() {
+    const el = $('bigNext');
+    if (!el) return;
+    const n = K.nextFree(1, 'checkup')[0];
+    el.textContent = n ? K.t('bigCtaNext', { t: `${dayLabel(n.date)}, ${K.fmtTime(n.start)}` }) : '';
+    el.hidden = !n;
+  }
+
   function renderAll() {
     renderNext();
     renderPrices();
     renderTeam();
     renderHours();
+    renderEstimator();
+    renderBigNext();
   }
 
   $('year').textContent = new Date().getFullYear();
   K.applyI18n();
+  splitHeadline();
   drawArch();
   renderAll();
-  K.store.on(renderNext);
+  K.store.on(() => {
+    renderNext();
+    renderBigNext();
+  });
   document.addEventListener('kruna:lang', renderAll);
 })();

@@ -4,6 +4,29 @@ A website for a dental practice in Vračar, Belgrade. It has online booking on a
 
 Static HTML, CSS and JavaScript only: no build step and no dependencies. It runs anywhere that can serve files, including GitHub Pages, Netlify or any web host.
 
+## Built to win patients
+
+- **Bookings reach the clinic.** After booking, the patient taps "Pošalji klinici na WhatsApp" and the clinic gets every detail in one message. If you set `K.CLINIC.booking.endpoint` (Formspree, Google Apps Script or your own API), bookings are POSTed there automatically instead.
+- **Ready for Google.** The Serbian page is at `/` and the English page at `/en/`. Both are static HTML with their own title, description, canonical URL and hreflang links. Each page carries structured data for the clinic (`Dentist`, with prices and opening hours) and its FAQ, plus a share image, `sitemap.xml` and `robots.txt`.
+- **Built for phones.** A sticky "Zakaži + WhatsApp" bar shows while scrolling and hides near the booking and contact sections.
+- **Cost estimator.** Patients pick treatments and quantities, see a total in RSD and €, and send the estimate on WhatsApp.
+- **Ad tracking hooks.** Paste a GA4 or Meta Pixel ID into `K.CLINIC.analytics` and the site reports `booking_completed` (Meta "Schedule" / GA4 "generate_lead"), WhatsApp, phone and directions clicks.
+
+## Design: 10 ideas from award-winning sites
+
+1. A floating glass capsule header with a scroll-progress line.
+2. A kinetic headline whose words rise out of masks.
+3. An infinite ticker under the hero.
+4. A manifesto whose words light up as you scroll.
+5. A bento grid for the technology section.
+6. A photo that follows the cursor across the price list.
+7. A pinned scroll story for "Your first visit".
+8. An interactive cost estimator.
+9. Magnetic buttons and a custom cursor that says "Prevuci" (drag) over the gallery.
+10. Giant closing typography that rises letter by letter.
+
+All decorative motion is off for visitors who prefer reduced motion.
+
 ## What's inside
 
 **Website (`index.html`)**
@@ -44,6 +67,16 @@ Static HTML, CSS and JavaScript only: no build step and no dependencies. It runs
 
 Bookings made on the website appear in the staff schedule right away, including across open tabs.
 
+## Editing the homepage
+
+The public pages are generated. Edit `src/index.template.html` (markup) and `assets/js/i18n.js` (all text, in both languages), then run:
+
+```bash
+npm run build:pages   # writes index.html, en/index.html, sitemap.xml, robots.txt
+```
+
+Set your real address in `package.json` (`homepage`) before building, so canonical and share links point to the right place.
+
 ## Run it locally
 
 ```bash
@@ -59,7 +92,7 @@ The model is generated in code: teeth are shaped from real tooth proportions, an
 
 ```bash
 npm install
-npm run build
+npm run build:3d
 ```
 
 ## Deploy on GitHub Pages
