@@ -140,10 +140,11 @@
   /* Manifesto: words light up as the paragraph scrolls past ------------ */
   const man = document.querySelector('.manifesto');
   if (man) {
-    const words = man.textContent.trim().split(/\s+/);
-    man.setAttribute('aria-label', man.textContent.trim());
-    man.innerHTML = words.map((w) => `<span class="mw" aria-hidden="true">${w.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</span>`).join(' ');
-    const spans = [...man.children];
+    const full = man.textContent.trim();
+    const escH = (w) => w.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    // screen readers get the sentence once; the per-word spans are only paint
+    man.innerHTML = `<span class="sr-only">${escH(full)}</span><span aria-hidden="true">${full.split(/\s+/).map((w) => `<span class="mw">${escH(w)}</span>`).join(' ')}</span>`;
+    const spans = [...man.querySelectorAll('.mw')];
     const lit = () => {
       const r = man.getBoundingClientRect();
       const vh = window.innerHeight;
@@ -165,44 +166,7 @@
     big.innerHTML = txt.split(' ').map((w) => `<span class="bw">${[...w].map((ch) => `<i style="--i:${n++}">${ch}</i>`).join('')}</span>`).join(' ');
   }
 
-  /* Pointer niceties: magnetic buttons + custom cursor (precise pointers only) */
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.querySelectorAll('.magnetic').forEach((el) => {
-      el.addEventListener('mousemove', (e) => {
-        const r = el.getBoundingClientRect();
-        const dx = e.clientX - (r.left + r.width / 2);
-        const dy = e.clientY - (r.top + r.height / 2);
-        el.style.transform = `translate(${dx * 0.22}px, ${dy * 0.32}px)`;
-      });
-      el.addEventListener('mouseleave', () => (el.style.transform = ''));
-    });
-
-    const cur = document.createElement('div');
-    cur.className = 'cursor';
-    cur.setAttribute('aria-hidden', 'true');
-    cur.innerHTML = '<span></span>';
-    document.body.appendChild(cur);
-    const dot = cur.firstChild;
-    let mx = -100, my = -100, cx = -100, cy = -100, raf = 0;
-    const tick = () => {
-      cx += (mx - cx) * 0.22;
-      cy += (my - cy) * 0.22;
-      cur.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-      raf = Math.abs(mx - cx) + Math.abs(my - cy) > 0.3 ? requestAnimationFrame(tick) : 0;
-    };
-    window.addEventListener('mousemove', (e) => {
-      mx = e.clientX;
-      my = e.clientY;
-      cur.classList.add('is-on');
-      const t = e.target;
-      const label = t.closest && t.closest('.gallery-track');
-      cur.classList.toggle('is-label', !!label);
-      dot.textContent = label ? (K.t ? K.t('dragLbl') : 'Drag') : '';
-      cur.classList.toggle('is-link', !label && !!(t.closest && t.closest('a, button, summary, select, label, .price-row')));
-      if (!raf) raf = requestAnimationFrame(tick);
-    }, { passive: true });
-    document.addEventListener('mouseleave', () => cur.classList.remove('is-on'));
-  }
+  // No custom cursor or magnetic buttons: the native cursor is faster to read and never lags behind the hand.
 
   K.motionReady = true;
 })();

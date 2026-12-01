@@ -2,15 +2,25 @@
 
 A website for a dental practice in Vračar, Belgrade. It has online booking on a live calendar and a staff schedule where the team can add, move and remove appointments.
 
+**This copy is a demo by [Sajtify](https://sajtify.rs).** The clinic, its dentists and its photos are fictional. Every phone link, WhatsApp button and booking on the site goes to Sajtify (+381 64 1269 305, team@sajtify.rs), so a dentist trying the demo reaches the studio directly. A slim bar at the top and a block in the footer say so.
+
 Static HTML, CSS and JavaScript only: no build step and no dependencies. It runs anywhere that can serve files, including GitHub Pages, Netlify or any web host.
 
 ## Built to win patients
 
 - **Bookings reach the clinic.** After booking, the patient taps "Pošalji klinici na WhatsApp" and the clinic gets every detail in one message. If you set `K.CLINIC.booking.endpoint` (Formspree, Google Apps Script or your own API), bookings are POSTed there automatically instead.
-- **Ready for Google.** The Serbian page is at `/` and the English page at `/en/`. Both are static HTML with their own title, description, canonical URL and hreflang links. Each page carries structured data for the clinic (`Dentist`, with prices and opening hours) and its FAQ, plus a share image, `sitemap.xml` and `robots.txt`.
-- **Built for phones.** A sticky "Zakaži + WhatsApp" bar shows while scrolling and hides near the booking and contact sections.
+- **Ready for Google.** The Serbian page is at `/` and the English page at `/en/`. Both are static HTML with their own title, description, canonical URL and hreflang links. Each page carries structured data for the clinic (`Dentist`, with price range, prices, opening hours and dentists), its FAQ and the `WebSite` with its maker. There are Open Graph and Twitter tags with a share image, a web manifest, `robots.txt`, `llms.txt` (a plain-text summary for AI assistants) and, for a live clinic, `sitemap.xml`.
+- **Built for phones.** A sticky book / call / WhatsApp bar shows while scrolling and hides near the booking and contact sections.
 - **Cost estimator.** Patients pick treatments and quantities, see a total in RSD and €, and send the estimate on WhatsApp.
 - **Ad tracking hooks.** Paste a GA4 or Meta Pixel ID into `K.CLINIC.analytics` and the site reports `booking_completed` (Meta "Schedule" / GA4 "generate_lead"), WhatsApp, phone and directions clicks.
+
+## Easy to use
+
+- **Contact is always one tap away.** The phone number sits in the header (icon on phones), in the hero and in the closing section. On phones the sticky bar has three buttons: book, call and WhatsApp.
+- **Booking reads as three numbered steps:** treatment and dentist, day, then time and your details.
+- **Category chips** above the price list jump straight to implants, braces or whatever you came for. On phones the category photos shrink to small squares, so the list is shorter.
+- **Readable and tappable.** Muted text meets WCAG AA contrast, every button and link is at least 44 px tall, and the custom cursor and magnetic buttons were removed so the native cursor stays fast and predictable.
+- **Fast first paint.** The 3D hero loads after the page is usable, only on devices with a GPU (not with data saver or on 2G), and stops drawing once its intro ends. It only moves again when you scroll or move the mouse. Lighthouse on a phone profile: performance 32 → 88, accessibility 88 → 100, best practices 100.
 
 ## Design: 10 ideas from award-winning sites
 
@@ -22,7 +32,7 @@ Static HTML, CSS and JavaScript only: no build step and no dependencies. It runs
 6. A photo that follows the cursor across the price list.
 7. A pinned scroll story for "Your first visit".
 8. An interactive cost estimator.
-9. Magnetic buttons and a custom cursor that says "Prevuci" (drag) over the gallery.
+9. A draggable studio gallery with a progress line. (A custom cursor and magnetic buttons were tried and removed: the native cursor is easier to use.)
 10. Giant closing typography that rises letter by letter.
 
 All decorative motion is off for visitors who prefer reduced motion.
@@ -72,7 +82,7 @@ Bookings made on the website appear in the staff schedule right away, including 
 The public pages are generated. Edit `src/index.template.html` (markup) and `assets/js/i18n.js` (all text, in both languages), then run:
 
 ```bash
-npm run build:pages   # writes index.html, en/index.html, sitemap.xml, robots.txt
+npm run build:pages   # writes index.html, en/index.html, robots.txt, llms.txt, site.webmanifest (+ sitemap.xml when demo is false)
 ```
 
 Set your real address in `package.json` (`homepage`) before building, so canonical and share links point to the right place.
@@ -101,7 +111,9 @@ Settings → Pages → *Deploy from a branch* → `main` / root. The site will b
 
 ## Make it yours
 
-All clinic data lives at the top of [`assets/js/store.js`](assets/js/store.js):
+All clinic data lives at the top of [`assets/js/store.js`](assets/js/store.js). Phone, email, WhatsApp and Viber are written into both pages from there, so change them once and run `npm run build:pages`.
+
+**Going live for a real clinic:** set `K.CLINIC.demo` to `false`. That removes the Sajtify bar and footer block, drops the `noindex` tag, and writes `sitemap.xml` and a `Sitemap:` line in `robots.txt`. The demo is `noindex` on purpose: a clinic that doesn't exist shouldn't show up when patients search for a dentist. With `demo: false`, Lighthouse SEO scores 100.
 
 | What | Where |
 | --- | --- |
@@ -110,6 +122,7 @@ All clinic data lives at the top of [`assets/js/store.js`](assets/js/store.js):
 | Treatments, durations, prices (RSD) | `K.SERVICES` |
 | Dentists, colours, bios, weekly working hours, treatments they do | `K.DOCTORS` |
 | WhatsApp / Viber links, euro exchange rate for "≈ €" hints | `K.CLINIC.whatsapp`, `viber`, `eurRate` |
+| Demo mode and the studio credited for the site | `K.CLINIC.demo`, `K.CLINIC.maker` |
 
 All interface text, in both languages, is in [`assets/js/i18n.js`](assets/js/i18n.js). Colours and type are CSS variables at the top of [`assets/css/styles.css`](assets/css/styles.css).
 

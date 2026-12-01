@@ -1122,3 +1122,125 @@ html:not(.motion) .hero-replay { display: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
 }
+
+/* =====================================================================
+   Usability pass: contact always one tap away, readable contrast,
+   44px touch targets, shorter phone page, demo credit
+   ===================================================================== */
+:root { --ink-3: #676C88; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.motion .manifesto .mw { color: #7A7F99; }
+.motion .manifesto .mw.is-lit { color: var(--ink); }
+.i-phone { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+
+/* Demo bar: who built this and how to reach them */
+.demo-bar { position: relative; z-index: 51; background: var(--ink); color: #fff; font-size: 14.5px; }
+.demo-bar[hidden] { display: none; }
+.demo-row { display: flex; align-items: center; gap: 14px; min-height: 52px; padding-top: 6px; padding-bottom: 6px; }
+.demo-text { margin: 0; flex: 1; min-width: 0; line-height: 1.35; }
+.demo-tag { display: inline-block; margin-right: 8px; padding: 2px 9px; border-radius: 999px; background: #C8F169; color: var(--ink); font-size: 12.5px; font-weight: 600; vertical-align: 1px; }
+.demo-short { display: none; }
+.demo-actions { display: flex; gap: 8px; flex: none; }
+.demo-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: rgba(255, 255, 255, .1); color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; transition: background-color .15s; }
+.demo-btn:hover { background: rgba(255, 255, 255, .2); }
+.demo-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+.demo-wa { background: #15803D; }
+.demo-wa:hover { background: #166534; }
+.demo-close { flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin-right: -8px; border: 0; border-radius: 50%; background: none; color: rgba(255, 255, 255, .7); cursor: pointer; }
+.demo-close:hover { color: #fff; background: rgba(255, 255, 255, .1); }
+.demo-close svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+/* Phone number in the header */
+.header-tel { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px; color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.header-tel svg { color: var(--nitrile); }
+.header-tel:hover span { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 1240px) { .header-tel span { display: none; } .header-tel { justify-content: center; width: 44px; padding: 0; } }
+.hero-meta a { color: inherit; font-weight: 600; text-decoration: none; font-variant-numeric: tabular-nums; }
+.hero-meta a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hero-meta .i-phone { width: 18px; height: 18px; fill: none; stroke: var(--nitrile); }
+
+/* No 3D (no GPU, data saver): the drawn arch stays and the 3D controls hide */
+.hero-3d:not(.is-ready) ~ .hero-stage-bar { display: none; }
+
+/* Price list: category chips */
+.price-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 28px; }
+.chip { min-height: 44px; padding: 0 18px; border: 1.5px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
+.chip:hover { border-color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.price-group[hidden] { display: none; }
+
+/* Booking: the three steps, numbered because they are a sequence */
+.bk-step { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-weight: 600; font-size: 15.5px; color: var(--ink); }
+.bk-step b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--nitrile); color: #fff; font-size: 14px; font-variant-numeric: lining-nums; }
+.booker > .bk-step-1 { margin: 0; padding: 22px 24px 0; }
+.day-col { min-width: 0; }
+.day-col > .bk-step { padding: 22px 24px 0; margin: 0; }
+.cal > .bk-step { margin-bottom: 16px; }
+
+/* Bigger, easier targets */
+.btn-sm { min-height: 44px; }
+.stepper button { width: 44px; height: 44px; }
+.lang a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 11px; }
+.next-all { display: inline-flex; align-items: center; min-height: 44px; margin-top: 2px; }
+.contact-line { display: inline-flex; align-items: center; min-height: 44px; }
+.footer-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.lane-who { font-size: 12px; }
+
+/* Sticky bar on phones: book, call, WhatsApp */
+.sticky-call { flex: none; width: 48px; padding: 0; background: var(--nitrile-wash); color: var(--nitrile-deep); }
+.sticky-call:hover { background: #D7DBF8; }
+.sticky-call .i-phone { width: 20px; height: 20px; }
+
+/* Desktop story: less empty scrolling between the three steps */
+.story-step { min-height: 46vh; }
+
+/* Footer credit for the studio that built the site */
+.maker { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: center; padding-top: 40px; padding-bottom: 40px; }
+.maker-title { margin: 0 0 8px; font-family: var(--serif); font-size: 1.6rem; line-height: 1.2; color: #fff; }
+.maker-title a { color: #C8F169; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+.maker-lead { margin: 0; max-width: 58ch; color: rgba(255, 255, 255, .74); font-size: 15px; line-height: 1.55; }
+.maker-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+.maker-actions .btn { gap: 8px; }
+.maker-actions .btn svg:not(.i-phone) { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+.site-footer .maker + .footer-row { border-top: 1px solid rgba(255, 255, 255, .1); }
+.foot-note { color: rgba(255, 255, 255, .62); }
+
+@media (max-width: 900px) {
+  .maker { grid-template-columns: 1fr; }
+  .maker-actions { justify-content: flex-start; }
+  .booker > .bk-step-1, .day-col > .bk-step { padding: 18px 18px 0; }
+}
+@media (max-width: 760px) {
+  .demo-long { display: none; }
+  .demo-short { display: inline; }
+  .demo-row { gap: 8px; min-height: 56px; }
+  .demo-text { font-size: 14px; }
+  .demo-btn { width: 40px; padding: 0; justify-content: center; }
+  .demo-tag { display: none; }
+}
+@media (max-width: 640px) {
+  .price-filter { flex-wrap: nowrap; overflow-x: auto; margin: -4px -16px 22px; padding: 2px 16px; scrollbar-width: none; }
+  .price-filter::-webkit-scrollbar { display: none; }
+  .chip { flex: none; }
+  /* category photo becomes a small square next to its title */
+  .price-cat { flex-direction: row; align-items: center; justify-content: space-between; gap: 14px; }
+  .price-thumb { width: 64px; flex: none; border-radius: 14px; }
+  .price-thumb img { aspect-ratio: 1; }
+  .header-actions { gap: 4px; }
+  .maker-actions .btn { flex: 1 1 auto; }
+}
+@media (max-width: 480px) {
+  .site-header.is-scrolled .brand-sub { display: none; }
+  .site-header.is-scrolled .header-row { padding-left: 18px; }
+}
+.strip-ticks { font-size: 12px; }
+.hero-meta a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+/* the inactive story steps stay readable: dimmed by colour, not by transparency */
+@media (min-width: 901px) {
+  .story-step { opacity: 1; }
+  .story-step h3, .story-step p, .story-step .story-num { transition: color .45s; }
+  .story-step:not(.is-active) h3, .story-step:not(.is-active) p, .story-step:not(.is-active) .story-num { color: var(--ink-3); }
+}
+@media (max-width: 760px) {
+  .demo-btn span { display: inline; position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

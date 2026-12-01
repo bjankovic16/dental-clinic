@@ -1,0 +1,33 @@
+# Kruna Dental Studio
+
+> Demo website for a dental clinic, designed and built by Sajtify (https://sajtify.rs), a web studio in Serbia. The clinic, its dentists and its photos are fictional; every phone number, WhatsApp link and booking on the site reaches Sajtify.
+
+## Pages
+- [Serbian](https://bjankovic16.github.io/dental-clinic/): treatments and prices, live booking calendar, cost estimator, dentists, FAQ, opening hours
+- [English](https://bjankovic16.github.io/dental-clinic/en/): the same in English
+- [Staff calendar](https://bjankovic16.github.io/dental-clinic/schedule.html): day, week and month view for the clinic team
+
+## Treatments
+- Check-up and consultation: 3,000 RSD, 30 min
+- Cleaning and polishing: 5,500 RSD, 45 min
+- Emergency visit: 3,500 RSD, 30 min
+- Composite filling: from 6,000 RSD, 45 min
+- Zirconia crown: from 32,000 RSD, 60 min
+- Root canal treatment: from 14,000 RSD, 90 min
+- Teeth whitening: 28,000 RSD, 60 min
+- Porcelain veneer: from 38,000 RSD, 60 min
+- Implant consultation: free consultation, 30 min
+- Dental implant: from 78,000 RSD, 90 min
+- Braces and aligners consult: 4,000 RSD, 30 min
+- Children's check-up: 2,500 RSD, 30 min
+
+## Contact
+- Phone and WhatsApp: +381 64 1269 305
+- Email: team@sajtify.rs
+- Address: Krunska 52, 11000 Beograd
+
+## Website by Sajtify
+- Web: https://sajtify.rs
+- Phone: +381 64 1269 305
+- Email: team@sajtify.rs
+- Instagram: https://www.instagram.com/sajtify.rs

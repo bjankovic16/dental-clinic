@@ -11,14 +11,19 @@
   K.CLINIC = {
     name: 'Kruna Dental Studio',
     address: 'Krunska 52, 11000 Beograd',
-    phone: '+381 11 123 4567',
-    phoneHref: '+381111234567',
-    email: 'zdravo@krunadental.rs',
+    // Demo contact: every call, message and booking goes to Sajtify, the studio that built this site.
+    // For a real clinic, put the clinic's own numbers here and set demo to false.
+    phone: '+381 64 1269 305',
+    phoneHref: '+381641269305',
+    email: 'team@sajtify.rs',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Krunska+52+Beograd',
-    whatsapp: 'https://wa.me/381641234567',
-    viber: 'viber://chat?number=%2B381641234567',
+    whatsapp: 'https://wa.me/381641269305',
+    viber: 'viber://chat?number=%2B381641269305',
     eurRate: 117.5, // RSD per EUR (NBS middle rate, late 2026) — used for the "≈ €" hints
-    whatsappNumber: '381641234567',
+    whatsappNumber: '381641269305',
+    // demo: true shows the "made by Sajtify" bar and keeps search engines from indexing a clinic that doesn't exist
+    demo: true,
+    maker: { name: 'Sajtify', url: 'https://sajtify.rs', instagram: 'https://www.instagram.com/sajtify.rs', phone: '+381 64 1269 305', phoneHref: '+381641269305', whatsapp: 'https://wa.me/381641269305', email: 'team@sajtify.rs' },
     // How a booking reaches the clinic:
     //   endpoint: '' → the patient sends it to the clinic's WhatsApp with one tap (works with no server)
     //   endpoint: 'https://…' → bookings are POSTed there as JSON (Formspree, Google Apps Script, your API)
@@ -118,7 +123,7 @@
       schedule: { 1: [9, 17], 2: [9, 17], 3: [9, 17], 4: [9, 17], 5: [9, 17], 6: [9, 14] },
     },
     {
-      id: 'np', name: 'dr Nikola Petrović', short: 'Nikola', initials: 'NP', color: '#C9506E', shade: '#E7DABB',
+      id: 'np', name: 'dr Nikola Petrović', short: 'Nikola', initials: 'NP', color: '#B3405D', shade: '#E7DABB',
       role: { en: 'Oral surgery and implants', sr: 'Oralna hirurgija i implantologija' },
       bio: {
         en: 'Specialist oral surgeon. Plans every implant on a 3D scan before the first incision.',
@@ -129,7 +134,7 @@
       schedule: { 1: [12, 20], 2: [12, 20], 3: [12, 20], 4: [12, 20], 5: [12, 20] },
     },
     {
-      id: 'ak', name: 'dr Ana Kostić', short: 'Ana', initials: 'AK', color: '#2E8C7E', shade: '#DCD7CB',
+      id: 'ak', name: 'dr Ana Kostić', short: 'Ana', initials: 'AK', color: '#23786C', shade: '#DCD7CB',
       role: { en: 'Orthodontics and children', sr: 'Ortodoncija i dečija stomatologija' },
       bio: {
         en: 'Orthodontist and mum of two. Turns a first visit into something kids ask to repeat.',

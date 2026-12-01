@@ -403,6 +403,13 @@ function start(host) {
   }
   const pointer = new Vector2();
   const eased = new Vector2();
+  // After the intro the scene rests and only draws while something moves it
+  // (pointer, scroll), so an idle hero costs no battery or main-thread time.
+  let activeUntil = 0;
+  const wake = (ms = 1400) => {
+    activeUntil = performance.now() + ms;
+    play();
+  };
   window.addEventListener(
     'pointermove',
     (e) => {
@@ -411,14 +418,17 @@ function start(host) {
         MathUtils.clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1.5, 1.5),
         MathUtils.clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1.5, 1.5)
       );
+      if (visible) wake();
     },
     { passive: true }
   );
+  window.addEventListener('scroll', () => visible && wake(700), { passive: true });
 
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
   let visible = true;
   let raf = 0;
   const t0 = performance.now();
+  let drift = 0; // idle-sway clock: advances only while frames are drawn, so resting never jumps
 
   function render() {
     renderer.render(scene, camera);
@@ -426,10 +436,11 @@ function start(host) {
 
   function frame(now) {
     raf = 0;
-    const t = (now - t0) / 1000;
     // cap each step so a slow first frame (shader compile) can't skip the scan
     const dt = last === null ? 16 : Math.min(now - last, 40);
     last = now;
+    drift += dt / 1000;
+    const t = drift;
     if (!scanDone) {
       scanElapsed += dt;
       const k = Math.min(1, scanElapsed / SCAN);
@@ -461,7 +472,9 @@ function start(host) {
     model.rotation.x = eased.y * 0.07 * settle + scroll * 0.32;
     model.position.y = Math.sin(t * 0.9) * 0.035;
     render();
-    if (visible && !reduceMotion && !capture) raf = requestAnimationFrame(frame);
+    const intro = !scanDone || implantT < IMPLANT_END;
+    if (visible && !reduceMotion && !capture && (intro || now < activeUntil)) raf = requestAnimationFrame(frame);
+    else last = null;
   }
 
   function play() {
@@ -486,6 +499,7 @@ function start(host) {
     resetParts();
     setStage('scan');
     host.classList.remove('is-scanned');
+    drift = 0;
     play();
   }
   const replayBtn = document.querySelector('[data-hero-replay]');

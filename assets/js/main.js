@@ -149,9 +149,31 @@
       const thumb = ph
         ? `<figure class="price-thumb"><img src="${K.base}assets/img/photos/${ph[0]}-800.webp" width="800" height="${ph[1]}" loading="lazy" decoding="async" alt="" /></figure>`
         : '';
-      return `<div class="price-group"><div class="price-cat"><h3>${esc(K.L(c.name))}</h3>${thumb}</div><ul>${rows}</ul></div>`;
+      const off = priceCat !== 'all' && priceCat !== c.id;
+      return `<div class="price-group" data-cat="${c.id}"${off ? ' hidden' : ''}><div class="price-cat"><h3>${esc(K.L(c.name))}</h3>${thumb}</div><ul>${rows}</ul></div>`;
     }).join('');
+    renderPriceFilter();
   }
+
+  /* Category chips above the price list: one tap to the treatments you care about */
+  let priceCat = 'all';
+  function renderPriceFilter() {
+    const el = $('priceFilter');
+    if (!el) return;
+    const cats = [{ id: 'all', label: K.t('priceAll') }].concat(K.CATEGORIES.map((c) => ({ id: c.id, label: K.L(c.name) })));
+    el.innerHTML = cats
+      .map((c) => `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="${c.id === priceCat}">${esc(c.label)}</button>`)
+      .join('');
+  }
+  $('priceFilter') &&
+    $('priceFilter').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-cat]');
+      if (!b) return;
+      priceCat = b.dataset.cat;
+      document.querySelectorAll('#priceFilter [data-cat]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll('#priceList .price-group').forEach((g) => (g.hidden = priceCat !== 'all' && g.dataset.cat !== priceCat));
+      K.track('price_filter', { category: priceCat });
+    });
 
   /* Team -------------------------------------------------------------- */
   function renderTeam() {
@@ -387,11 +409,56 @@
     renderBigNext();
   }
 
+  /* "Made by Sajtify" bar on the demo: hideable for this visit only ----- */
+  const demo = $('demoBar');
+  if (demo) {
+    try {
+      if (sessionStorage.getItem('demoBarHidden') === '1') demo.hidden = true;
+    } catch (e) { /* storage blocked: keep the bar */ }
+    demo.querySelector('.demo-close').addEventListener('click', () => {
+      demo.hidden = true;
+      try { sessionStorage.setItem('demoBarHidden', '1'); } catch (e) { /* ignore */ }
+    });
+  }
+
+  /* 3D hero: loaded after the page is usable, and only where a GPU can draw it.
+     Without one (software WebGL, data saver, 2G) the drawn arch stays instead. */
+  function load3D() {
+    const host = $('hero3d');
+    if (!host) return;
+    const go = () => {
+      const sc = document.createElement('script');
+      sc.type = 'module';
+      sc.src = `${K.base}assets/js/hero3d.min.js`;
+      document.body.appendChild(sc);
+    };
+    if (host.dataset.capture === '1') return go(); // video renders step it frame by frame
+    const net = navigator.connection;
+    if (net && (net.saveData || /(^|-)2g$/.test(net.effectiveType || ''))) return;
+    try {
+      const cv = document.createElement('canvas');
+      const gl = cv.getContext('webgl2') || cv.getContext('webgl');
+      if (!gl) return;
+      const info = gl.getExtension('WEBGL_debug_renderer_info');
+      const name = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+      const lose = gl.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+      if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name)) return;
+    } catch (e) {
+      return;
+    }
+    const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
+    const start = () => idle(go, { timeout: 1500 });
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+  }
+
   $('year').textContent = new Date().getFullYear();
   K.applyI18n();
   splitHeadline();
   drawArch();
   renderAll();
+  load3D();
   K.store.on(() => {
     renderNext();
     renderBigNext();
